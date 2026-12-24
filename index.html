@@ -411,7 +411,7 @@ html.focus #sidBar{display:none}
 </div>
 
 <div id="modal"><div class="box">
-  <h3 style="margin:0">הגדרות <span style="font-size:12px;color:#999;font-weight:400">שטנדר · גרסה 1.3.14</span></h3>
+  <h3 style="margin:0">הגדרות <span style="font-size:12px;color:#999;font-weight:400">שטנדר · גרסה 1.3.15</span></h3>
   <fieldset id="fontBox" style="border:1px solid var(--line);border-radius:10px;margin:10px 0 0;padding:6px 12px 10px">
     <legend style="font-weight:600;font-size:14px;padding:0 4px">🔤 גופן וגודל (נשמר מיד)</legend>
     <label>גופן הגמרא והפסוקים <select id="setTf"></select></label>
@@ -2076,8 +2076,9 @@ async function ytPrepare(me){ // the text of the lesson, and the time of every s
   for(let i=0;i<60&&!(me.dur=ytP&&ytP.getDuration?ytP.getDuration():0);i++){await new Promise(ok=>setTimeout(ok,500)); if(yt!==me) return}
   const s=ytAll()[me.id]||{}, all=me.S; me.m=(s.m||[]).slice(); me.auto=s.a&&!s.q&&s.a.length===me.S.length?s.a:null;
   const ready=YT_TIMES[me.id]; if(ready&&ready.T.length===me.S.length){me.auto=ready.T; me.g0=ready.g; ytTimes(); ytSay(''); return}
-  if(s.q&&s.a&&s.a.length===s.q.length){ // timed before: q = its segments [ref,i,len], g = the stretches without text
-    me.S=s.q.map(([ref,i,len])=>({ref,i,len})); me.auto=s.a; me.g0=s.g||[]; ytTimes(); ytSay(''); return}
+  const old=s.q&&s.a&&s.a.length===s.q.length&&(()=>{ // timed before: q = its segments [ref,i,len], g = the stretches without text
+    me.S=s.q.map(([ref,i,len])=>({ref,i,len})); me.auto=s.a; me.g0=s.g||[]; ytTimes(); ytSay('')});
+  if(old){old(); if(s.v>=2||!ytExt()) return}       // v: timed by an earlier version of ytAlign, so it is timed once more
   ytTimes(); if(me.auto&&!ytExt()){ytSay(''); return}
   if(!ytExt()){ytSay(me.m.length?'':'סנכרון משוער לפי אורך הטקסט. לדיוק: 📍 ואז לחיצה על הקטע שנאמר עכשיו.'); return}
   ytSay('⏳ קורא את הכתוביות, כדי לסנכרן במדויק...');
@@ -2087,14 +2088,15 @@ async function ytPrepare(me){ // the text of the lesson, and the time of every s
     const before=pages[0].prev&&bookOf(pages[0].prev).kind==='talmud'?await fetchText(pages[0].prev).then(textToPage).catch(()=>null):null, head=before?row([before]):[], Q=[...head,...all];
     const refs=[...new Set(Q.map(x=>x.ref))], ex={};
     await Promise.all(refs.map(async r=>{if(bookOf(r).kind!=='talmud') return; const l=await fetchLinks(r); (Array.isArray(l)?l:[]).filter(x=>/Steinsaltz/.test(x.index_title||'')).forEach(x=>(x.anchorRefExpanded||[x.anchorRef]).forEach(a=>{ex[a]=(ex[a]||'')+' '+[x.he||''].flat(Infinity).join(' ')}))}));
-    const segs=Q.map(x=>({t:stripHtml(x.h),x:stripHtml(ex[`${x.ref}:${x.i+1}`]||''),len:x.len})); let A=ytAlign(lines,segs,me.dur,head.length); if(yt!==me) return;
+    const segs=Q.map(x=>({t:stripHtml(x.h),x:stripHtml(ex[`${x.ref}:${x.i+1}`]||''),len:x.len})); me.dur=Math.max(me.dur,lines.length?lines.at(-1)[0]+7:0); let A=ytAlign(lines,segs,me.dur,head.length); if(yt!==me) return;
     if(A&&bookOf(me.refs[0]).kind==='tanakh') A=ytQuotes(lines,segs,A,me.dur);
     if(!A&&me.auto){ytSay(''); return}
     if(!A){ytSay('הכתוביות לא תואמות לדף הזה, ולכן הסנכרון משוער. אפשר לדייק עם 📍.'); return}
     let lo=Math.min(A.a,head.length); for(let k=lo;k<head.length;k++) if(A.T[k+1]-A.T[k]<2) lo=k+1;      // of the daf before, only what is really taught
     const hi=Math.max(A.z+1,lo+1); me.S=Q.slice(lo,hi); me.auto=A.T.slice(lo,hi); me.g0=A.g; me.k=-1;
-    ytSaveMark({a:me.auto,g:A.g,q:me.S.map(x=>[x.ref,x.i,x.len])}); ytTimes(); ytSay('✓ מסונכרן לפי הכתוביות'); setTimeout(()=>{if(yt===me&&$('#ytMsg').textContent[0]==='✓') ytSay('')},4000);
-  }catch(e){if(yt===me) ytSay(`לא הצלחתי לקרוא את הכתוביות (${e.message}). הסנכרון משוער, ואפשר לדייק עם 📍.`)}
+    if(old) me.m=me.m.filter(m=>{const k=me.S.findIndex(x=>x.ref===m[0]&&x.i===m[1]); return k>=0&&Math.abs(me.auto[k]-m[2])<45});      // marks from the time when an advertisement could spoil them
+    ytSaveMark({a:me.auto,g:A.g,q:me.S.map(x=>[x.ref,x.i,x.len]),m:me.m,v:2}); ytTimes(); ytSay('✓ מסונכרן לפי הכתוביות'); setTimeout(()=>{if(yt===me&&$('#ytMsg').textContent[0]==='✓') ytSay('')},4000);
+  }catch(e){if(yt===me&&old) ytSay(''); else if(yt===me) ytSay(`לא הצלחתי לקרוא את הכתוביות (${e.message}). הסנכרון משוער, ואפשר לדייק עם 📍.`)}
 }
 function ytTimes(){ // the basic times, bent through the marks that were made by hand
   const S=yt.S; let base=yt.auto;
@@ -2116,6 +2118,7 @@ function ytFollow(){ // twice a second: is the text where the lesson is? (checke
   const st=ytP&&ytP.getPlayerState?ytP.getPlayerState():null;
   if(!yt.T.length){say('🔗 מכין סנכרון…'); return}
   if(st!==1){say(st===2||st===0||st===5?'🔗 השיעור עצור':st===3?'🔗 הסרטון נטען…':'🔗 ממתין לנגן'); return}
+  if(D&&yt.auto&&D<yt.auto.at(-1)-2){say('📢 פרסומת · הטקסט ממתין'); return}      // the clock is of the advertisement, not of the lesson
   const t=ytP.getCurrentTime(); let k=-1; while(k+1<yt.T.length&&yt.T[k+1]<=t+.3) k++; if(k<0) k=0;
   const x=yt.S[k], end=k+1<yt.T.length?yt.T[k+1]:yt.dur||t, left=Math.max(0,Math.round(end-t));
   const gap=(yt.g||[]).find(x=>t>=x[0]&&t<x[1]), clock=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`, off=(a,b)=>(yt.g||[]).reduce((n,x)=>n+Math.max(0,Math.min(b,x[1])-Math.max(a,x[0])),0);
@@ -2261,6 +2264,9 @@ const ytCaps=id=>ytAskExt('caps',{id});
 // A stretch that shares almost nothing with the text (the rabbi adds something of his own) belongs to no segment: the text waits there.
 // Gives {T: when each segment starts, g: [[from,to]] the stretches without text, a,z: the first and last segment that are really said}; `lead` segments come before the daf itself
 function ytAlign(lines,segs,dur,lead){ lead=lead||0;
+  // "that is the daf": what comes after it is an addition that only mentions words of the text, so the text stays where it is
+  let stop=0; lines.forEach(([t,x],i)=>{if(stop||t<(dur||0)*.5) return; if(/למעוניינים בהרחבה/.test(x)) stop=t; else if(/עד ל?כאן ה?דף/.test(x)&&i+1<lines.length) stop=lines[i+1][0]});
+  if(stop&&dur-stop>20){const A=ytAlign(lines.filter(l=>l[0]<stop),segs,stop,lead); if(A) A.g.push([stop,dur]); return A}
   const FIN={ך:'כ',ם:'מ',ן:'נ',ף:'פ',ץ:'צ'}, tok=s=>(noNikud(s).replace(/[״"'׳]/g,'').match(/[א-ת]+/g)||[]).map(w=>{w=w.replace(/[ךםןףץ]/g,c=>FIN[c]); const s=w.replace(/[וי]/g,''); return s.length>1?s:w});
   const L=lines.map(([t,x])=>({t,w:tok(x)})).filter(l=>l.w.length), n=segs.length; if(L.length<5||!n) return null;
   const two=w=>w.slice(1).map((x,i)=>w[i]+' '+x), A=segs.map(s=>{const w=tok(s.t); return {w,s:new Set(w),b:new Set(two(w)),x:new Set(tok(s.x||''))}});
