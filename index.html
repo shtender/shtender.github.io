@@ -242,7 +242,9 @@ html.nocomm .num .dot,html.nocomm #side,html.nocomm #divider{display:none!import
 /* the filter sits on the window, not on the iframe: on an iframe that is larger than the window it let the hidden part take the clicks of the buttons above */
 html[data-vid=dark] #ytFrame{filter:invert(.9) hue-rotate(180deg);background:#fff}html[data-vid=dim] #ytFrame{filter:brightness(.6)}
 #ytFrame{contain:paint;z-index:0}#ytBar,#ytMsg,#ytPick{position:relative;z-index:1}#ytDrag{z-index:1}
-#ytMsg{padding:5px 10px;font-size:13px;color:var(--muted)}#ytMsg a{color:var(--accent)}
+#ytSayAt{flex:none;height:0;position:relative;z-index:2}#ytSayAt:has(+#ytFrame[style*="none"]){height:auto}#ytMsg{position:absolute!important;top:0;left:0;right:0;padding:5px 10px;font-size:14px;color:#fff;background:rgba(0,0,0,.8);pointer-events:none}#ytSayAt:has(+#ytFrame[style*="none"]) #ytMsg{position:relative!important}#ytMsg a{color:#ffd27a;pointer-events:auto}#ytMsg.old{display:none!important}
+#ytBar #ytPin.wait{background:#e08a00;color:#fff;animation:pinw 1s ease-in-out infinite alternate}@keyframes pinw{to{box-shadow:0 0 0 5px rgba(224,138,0,.45)}}#ytBar #ytPin.set{background:#1f7a48;color:#fff}
+html.pinwait #textPane .seg{cursor:crosshair;outline:1px dashed #e08a00;outline-offset:-2px}.seg.pinned .num::after{content:'📌';display:block;font-size:14px}
 #ytPick{padding:4px 10px 10px;font-size:14px}#ytPick h6{margin:8px 0 4px;font-size:13px;color:var(--muted)}.ytrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .ytrow select,.ytrow input{font:inherit;padding:5px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.ytrow input{flex:1;min-width:120px}.ytnote{font-size:12px;color:var(--muted);margin-top:4px}
 #ytRes{max-height:38vh;overflow:auto;margin-top:6px}#ytRes button{display:flex;gap:8px;width:100%;text-align:right;align-items:center;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font-family:inherit;font-size:13.5px;padding:5px;cursor:pointer}#ytRes button:hover,#ytRes button.on{background:var(--segsel)}#ytRes img{width:80px;height:45px;object-fit:cover;border-radius:4px;flex:none}#ytRes small{display:block;color:var(--muted)}
@@ -369,7 +371,7 @@ html.focus #sidBar{display:none}
         <div id="ytDrag" title="גרירה: גודל השיעור. לחיצה כפולה: הגודל הרגיל"></div>
         <div id="ytBar"><button id="ytPrev" title="השיעור הקודם">▶</button><b id="ytTitle"></b><button id="ytNext" title="השיעור הבא">◀</button><span style="flex:1"></span>
           <button id="ytSync" title="מסונכרן: הטקסט הולך עם השיעור, ולחיצה על קטע מקפיצה את השיעור אליו">🔗 מסונכרן</button><button id="ytDark" title="מצב כהה לסרטון בלבד (לא משנה את האתר)">🌙</button><button id="ytFit" title="מילוי החלון: רגיל, מתוח, או מוגדל וחתוך">↔</button><button id="ytPin" title="תיקון הסנכרון: לחץ כאן, ואז על הקטע שנאמר ברגע הזה">📍</button><button id="ytReset" title="איפוס הסנכרון: מוחק את התיקונים שסומנו ב-📍 בשיעור הזה, ומסנכרן מחדש">↺</button><button id="ytFull" title="מסך מלא: הטקסט והשיעור יחד, ובחזרה (מקש כ)">⛶</button><button id="ytMore" title="בחירת שיעור, חיפוש או קישור">☰</button><button id="ytX" title="סגירת השיעור">×</button></div>
-        <div id="ytFrame" style="display:none"></div><div id="ytMsg" style="display:none"></div><div id="ytPick" style="display:none"></div>
+        <div id="ytSayAt"><div id="ytMsg" style="display:none"></div></div><div id="ytFrame" style="display:none"></div><div id="ytPick" style="display:none"></div>
       </div>
   </div>
   <div id="asCtl"><button id="asPlay" title="עצור / המשך (רווח)">⏸</button><button id="asSlow" title="לאט יותר (מקש ↑)">−</button><span id="asSpd"></span><button id="asFast" title="מהר יותר (מקש ↓)">+</button><button id="asClose" title="סגור גלילה אוטומטית">×</button></div>
@@ -411,7 +413,7 @@ html.focus #sidBar{display:none}
 </div>
 
 <div id="modal"><div class="box">
-  <h3 style="margin:0">הגדרות <span style="font-size:12px;color:#999;font-weight:400">שטנדר · גרסה 1.3.15</span></h3>
+  <h3 style="margin:0">הגדרות <span style="font-size:12px;color:#999;font-weight:400">שטנדר · גרסה 1.3.16</span></h3>
   <fieldset id="fontBox" style="border:1px solid var(--line);border-radius:10px;margin:10px 0 0;padding:6px 12px 10px">
     <legend style="font-weight:600;font-size:14px;padding:0 4px">🔤 גופן וגודל (נשמר מיד)</legend>
     <label>גופן הגמרא והפסוקים <select id="setTf"></select></label>
@@ -976,12 +978,13 @@ $('#textPane').addEventListener('scroll',()=>{
   enterPreview(into,segs.find(x=>x.getBoundingClientRect().bottom>pr.top)||segs[0]);
 },{passive:true});
 // the previewed page (next or previous) becomes the current one, with segment s selected and staying where it is on screen
-function enterPreview(block,s){
+function enterPreview(block,s,byPress){
   if(!block||contSwitching) return;
   const pr=$('#textPane').getBoundingClientRect();
   const anchor=s?{i:+s.dataset.pi, top:s.getBoundingClientRect().top-pr.top}:{i:0,top:0};
   contSwitching=true;
-  loadRef(block.dataset.ref,null,{anchor}).finally(()=>{contSwitching=false});
+  const pin=yt&&ytPinT!==null;       // 📍 was pressed and then a segment of the page beside this one
+  loadRef(block.dataset.ref,null,{anchor}).then(()=>{if(pin&&byPress&&selSeg!==null) ytPicked(selSeg)}).finally(()=>{contSwitching=false});
 }
 function segTextEl(i){return document.querySelector(`.seg[data-i="${i}"] .seg-text`)}
 function wrapOffsets(el,st,en,h){
@@ -1047,7 +1050,7 @@ $('#textPane').addEventListener('mouseup',e=>{
     if(mk){openHighlight(mk.dataset.h);return}
     const seg=e.target.closest('.seg[data-i]'); if(seg) selectSeg(+seg.dataset.i, e.target.closest('.num')!=null);
     // a segment of the next / previous page, already on screen
-    const pv=e.target.closest('.seg.pv'); if(pv&&pv.isConnected&&getSelection().isCollapsed) enterPreview(pv.closest('.nextpv,.prevpv'),pv);
+    const pv=e.target.closest('.seg.pv'); if(pv&&pv.isConnected&&getSelection().isCollapsed) enterPreview(pv.closest('.nextpv,.prevpv'),pv,true);
   },10);
 });
 document.addEventListener('mousedown',e=>{if(!bar.contains(e.target)&&!e.target.closest('#textPane'))hideBar()});
@@ -2021,6 +2024,25 @@ let yt=null, ytP=null, ytApi=null, ytPinT=null, ytList=null, ytTick=0;
 const YT_TAN={Genesis:{2:['F1eJhaqPdWU']}};
 const YT_TIMES={F1eJhaqPdWU:{T:[49.1,167.9,213,771,891.1,1506.5,1549.8,1854.5,1872.6,1906.6,1923.5,1946.7,1967.2,2007.4,2267.3,2272.5,2277.5,2319,2419.1,2435.8,2493.3,2600.5,2682.6,2735.9,2812.7],
   g:[[0,49.1],[61.3,167.9],[231,771],[783.2,891.1],[912.9,1506.5],[1519.6,1549.8],[1569.3,1854.5],[2023.9,2267.3],[2334.7,2419.1],[2453.5,2493.3],[2510.6,2600.5],[2616.8,2682.6],[2700.9,2735.9],[2750.7,2812.7],[2826.9,2859]]}};
+// lessons on the daf, timed beforehand from their subtitles, so no extension is needed (made by timing them with the extension)
+const YT_READY={
+ 'xV5D5OtUw68':{f:['Chullin 126a',0],n:33,T:[0,7,19,25,120,183,230,238,308,320,455,506,536,604,679,701,719,765,791,841,877,950,978,989,1080,1103,1131,1148,1161,1269],g:[[1290,1589]]},
+ '4pyRA8dBt5U':{f:['Chullin 126b',17],n:61,T:[7,56,96,119,160,239,268,283,361,387,446,466,492,517,538,562,612,637,690,714,736,789,828,830,836,1008,1080,1126,1154,1190,1250,1293,1330,1349,1425,1447,1513],g:[[1557,1771]]},
+ '_FM-ZxTVt84':{f:['Chullin 127b',12],n:63,T:[1,8,10,40,93,134,162,174,195,206,318,332,375,398,426,453,473,510,580,645,683,703,738,792,877,960,1008,1029,1055,1147,1157,1194,1232,1289,1318,1343,1366,1378,1424,1442,1511,1543,1565,1614,1652,1682,1728,1765],g:[]},
+ 'iJwDN56BI2g':{f:['Chullin 128b',19],n:57,T:[4,25,52,116,126,164,232,243,313,342,401,457,531,601,697,699,793,796,832,868,909,919,955,1031,1064,1108,1125,1153,1221,1245,1308,1326,1405,1452,1517,1541],g:[]},
+ '1G0FUspm4Ho':{f:['Chullin 130a',0],n:31,T:[0,55,86,108,355,462,626,657,705,769,776,842,912,1000,1041,1105,1137,1194,1214,1251,1316,1366,1408,1432,1489,1597,1642,1708,1754,1792,1854],g:[]},
+ 'qnwiW9q7PTA':{f:['Chullin 131a',0],n:39,T:[31,31,135,143,215,263,324,390,485,530,557,639,663,726,735,768,797,801,835,865,876,938,963,1008,1070,1074,1119,1177,1227,1322,1352,1405,1450,1489,1548,1610,1651],g:[]},
+ 'TptWtUaT_sk':{f:['Chullin 131b',20],n:58,T:[7,63,89,125,179,218,252,275,334,394,433,462,560,579,614,686,741,804,852,903,939,995,1039,1066,1114,1155,1204,1233,1344,1384,1416,1485,1532,1562,1594,1624,1649],g:[[1733,1820]]},
+ 'aOQyvUdlHag':{f:['Chullin 133a',0],n:38,T:[0,2,3,5,7,50,132,244,270,347,398,454,544,590,624,665,701,772,773,900,978,1058,1118,1250,1309,1344,1366,1428,1488,1512,1577,1637,1670,1717,1793,1848,1884,1922],g:[[1930,2046]]},
+ 'eXhJfNgeCvo':{f:['Chullin 133b',19],n:65,T:[0,6,14,37,80,162,270,393,446,475,503,540,580,616,647,695,752,777,860,882,893,985,1060,1108,1147,1190,1228,1262,1327,1397,1416,1479,1521,1572,1606,1686,1725,1765,1833,1873,1889,1936,1960,1973,2030,2062],g:[]},
+ 'KumAIgVHN4A':{f:['Chullin 135a',0],n:40,T:[0,31,80,139,172,211,255,343,369,398,428,512,527,591,635,660,711,754,835,918,940,1028,1037,1061,1107,1138,1167,1220,1406,1512,1549,1635,1673,1704,1750,1785,1833,1879,1910],g:[]},
+ 'lhceHxgXPoY':{f:['Chullin 135b',13],n:66,T:[1,17,75,87,141,145,189,250,291,317,337,371,421,446,490,519,579,617,672,726,747,817,844,881,944,959,1027,1063,1106,1179,1243,1244,1247,1343,1389,1422,1502,1512,1516,1570,1595,1627,1649,1663,1697,1738,1776,1813,1876,1887,1933,1948,1982],g:[[2018,2108]]},
+ '60R6FpDofV8':{f:['Chullin 137a',0],n:39,T:[0,3,6,48,71,116,131,174,205,259,298,366,390,418,513,561,643,679,720,783,826,895,924,939,1002,1035,1090,1128,1185,1203,1251,1308,1350,1417,1448,1520,1564,1615,1654],g:[[1713,1796]]},
+ 'IE-d7c2URBo':{f:['Chullin 138a',0],n:30,T:[0,3,7,30,70,122,161,178,236,310,360,394,489,509,533,562,617,656,720,758,844,852,903,966,1023,1104,1128,1147],g:[]},
+ 'xHWEWbbTlEg':{f:['Chullin 138b',9],n:53,T:[9,29,80,114,145,187,229,304,363,400,436,494,509,578,610,632,640,707,763,813,871,901,940,1048,1105,1133,1160,1182,1253,1320,1363,1394,1437,1518,1536,1582,1615,1682],g:[[1713,1899]]},
+ 'vxezjBLR52Y':{f:['Chullin 139b',15],n:63,T:[7,51,85,130,156,200,214,245,284,374,457,506,531,604,642,662,747,816,888,959,988,1023,1055,1067,1094,1141,1155,1200,1233,1290,1321,1360,1423,1486,1572,1596,1638,1699,1741,1775,1784,1814,1848,1902,1918,1950,1981,2001],g:[[2120,2216],[2227,2372]]},
+ 'HVGwyZssth0':{f:['Chullin 141a',0],n:42,T:[0,0,0,0,8,60,90,142,204,251,391,439,500,592,631,720,783,812,818,929,942,1020,1079,1089,1118,1150,1168,1229,1249,1329,1353,1401,1463,1513,1533,1552,1599,1699,1767,1800,1863],g:[]},
+ 'aweqaqwXKJg':{f:['Chullin 142a',0],n:10,T:[0,7,89,136,182,215,242,301,357,441],g:[[479,607]]}};
 const ytTan=(book,n)=>((YT_TAN[book]||{})[n]||[])[0]||null;
 const ytAll=()=>LS.get('yt',{});
 const ytExt=()=>+(document.documentElement.dataset.gcExt||0)>=2;
@@ -2032,9 +2054,9 @@ function ytLoadApi(){
     s.onerror=()=>{ytApi=null; no(new Error('יוטיוב לא נטען. בדוק את החיבור לאינטרנט'))}; document.head.appendChild(s)});
   return ytApi}
 let ytOld=0;
-function ytSay(t){const m=$('#ytMsg'); m.textContent=t||''; m.style.display=t?'':'none'; m.classList.remove('old'); clearTimeout(ytOld); if(t) ytOld=setTimeout(()=>m.classList.add('old'),9000)}
+function ytSay(t,keep){const m=$('#ytMsg'); m.textContent=t||''; m.style.display=t?'':'none'; m.classList.remove('old'); clearTimeout(ytOld); if(t&&!keep) ytOld=setTimeout(()=>m.classList.add('old'),9000)}
 function ytShow(on){document.documentElement.classList.toggle('ytopen',on); $('#ytBtn').classList.toggle('on',on); dispatchEvent(new Event('resize'))}
-function ytClose(){clearInterval(ytTick); if(ytP){try{ytP.destroy()}catch{} ytP=null} yt=null; ytPinT=null; $('#ytFrame').innerHTML=''; $('#ytFrame').style.display='none'; ytShow(false)}
+function ytClose(){clearInterval(ytTick); if(ytP){try{ytP.destroy()}catch{} ytP=null} yt=null; ytPinT=null; ytPins(); $('#ytFrame').innerHTML=''; $('#ytFrame').style.display='none'; ytShow(false)}
 function ytPause(){if(ytP&&ytP.pauseVideo) ytP.pauseVideo()}
 const ytPlaying=()=>!!(ytP&&ytP.getPlayerState&&ytP.getPlayerState()===1);
 // which places a video is about, from its title: "דף יומי מסכת תענית דף י", "בראשית פרק ג"
@@ -2068,24 +2090,29 @@ async function ytOpen(id,o){ // o: refs, title, play
 }
 function ytFail(t){ytSay(''); $('#ytMsg').classList.remove('old'); const m=$('#ytMsg'); m.style.display=''; m.innerHTML=`⚠ ${esc(t)} ${yt?`<a href="https://www.youtube.com/watch?v=${yt.id}" target="_blank" rel="noopener">לצפייה ביוטיוב ↗</a>`:''}`}
 async function ytTitle(id){try{return (await (await fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+id))).json()).title||''}catch{return ''}}
+async function ytPage(r){for(let n=0;n<3;n++){try{return textToPage(await fetchText(r))}catch{await new Promise(ok=>setTimeout(ok,700))}} return null}      // a page that failed for a moment must not be missing from the timing
 async function ytPrepare(me){ // the text of the lesson, and the time of every segment
-  const pages=(await Promise.all(me.refs.map(r=>fetchText(r).then(textToPage).catch(()=>null)))).filter(p=>p&&p.segs.length&&me.refs.includes(p.ref));   // the last daf may have one side only
+  const pages=(await Promise.all(me.refs.map(r=>ytPage(r)))).filter(p=>p&&p.segs.length&&me.refs.includes(p.ref));   // the last daf may have one side only
   if(yt!==me) return; if(!pages.length){ytSay('לא נמצא הטקסט של השיעור הזה'); return}
   const row=ps=>ps.flatMap(p=>p.segs.map((h,i)=>({ref:p.ref,i,h,len:noNikud(stripHtml(h)).replace(/[^א-ת]/g,'').length+15})));
   me.S=row(pages); me.g0=[];
   for(let i=0;i<60&&!(me.dur=ytP&&ytP.getDuration?ytP.getDuration():0);i++){await new Promise(ok=>setTimeout(ok,500)); if(yt!==me) return}
   const s=ytAll()[me.id]||{}, all=me.S; me.m=(s.m||[]).slice(); me.auto=s.a&&!s.q&&s.a.length===me.S.length?s.a:null;
   const ready=YT_TIMES[me.id]; if(ready&&ready.T.length===me.S.length){me.auto=ready.T; me.g0=ready.g; ytTimes(); ytSay(''); return}
+  const far=async()=>{for(const m of me.m.slice()) if(yt===me) await ytReach(me,m[0],m[1])}, near=()=>{me.m=me.m.filter(m=>{const k=me.S.findIndex(x=>x.ref===m[0]&&x.i===m[1]); return k<0||Math.abs(me.auto[k]-m[2])<45})};
+  const made=YT_READY[me.id]; if(made){ // f = its first segment, n = how many segments the whole text had when it was timed
+    const b=pages[0].prev&&!me.refs.includes(made.f[0])?await ytPage(made.f[0]):null, Q=b?row([b,...pages]):all, at=Q.findIndex(x=>x.ref===made.f[0]&&x.i===made.f[1]); if(yt!==me) return;
+    if(at>=0&&Q.length===made.n){me.S=Q.slice(at,at+made.T.length); me.auto=made.T; me.g0=made.g; if((s.v||0)<3){near(); ytSaveMark({m:me.m,v:3})} me.k=-1; ytTimes(); ytSay(''); await far(); return}}
   const old=s.q&&s.a&&s.a.length===s.q.length&&(()=>{ // timed before: q = its segments [ref,i,len], g = the stretches without text
     me.S=s.q.map(([ref,i,len])=>({ref,i,len})); me.auto=s.a; me.g0=s.g||[]; ytTimes(); ytSay('')});
-  if(old){old(); if(s.v>=2||!ytExt()) return}       // v: timed by an earlier version of ytAlign, so it is timed once more
-  ytTimes(); if(me.auto&&!ytExt()){ytSay(''); return}
+  if(old){old(); await far(); if(s.v>=3||!ytExt()) return}       // v: timed by an earlier version of ytAlign, so it is timed once more
+  ytTimes(); await far(); if(yt!==me) return; if(me.auto&&!ytExt()){ytSay(''); return}
   if(!ytExt()){ytSay(me.m.length?'':'סנכרון משוער לפי אורך הטקסט. לדיוק: 📍 ואז לחיצה על הקטע שנאמר עכשיו.'); return}
   ytSay('⏳ קורא את הכתוביות, כדי לסנכרן במדויק...');
   try{
     const lines=await ytCaps(me.id); if(yt!==me) return;
     // a lesson often opens with the end of the daf before, and may leave the end of this one to the next
-    const before=pages[0].prev&&bookOf(pages[0].prev).kind==='talmud'?await fetchText(pages[0].prev).then(textToPage).catch(()=>null):null, head=before?row([before]):[], Q=[...head,...all];
+    const before=pages[0].prev&&bookOf(pages[0].prev).kind==='talmud'?await ytPage(pages[0].prev):null, head=before?row([before]):[], Q=[...head,...all];
     const refs=[...new Set(Q.map(x=>x.ref))], ex={};
     await Promise.all(refs.map(async r=>{if(bookOf(r).kind!=='talmud') return; const l=await fetchLinks(r); (Array.isArray(l)?l:[]).filter(x=>/Steinsaltz/.test(x.index_title||'')).forEach(x=>(x.anchorRefExpanded||[x.anchorRef]).forEach(a=>{ex[a]=(ex[a]||'')+' '+[x.he||''].flat(Infinity).join(' ')}))}));
     const segs=Q.map(x=>({t:stripHtml(x.h),x:stripHtml(ex[`${x.ref}:${x.i+1}`]||''),len:x.len})); me.dur=Math.max(me.dur,lines.length?lines.at(-1)[0]+7:0); let A=ytAlign(lines,segs,me.dur,head.length); if(yt!==me) return;
@@ -2094,8 +2121,8 @@ async function ytPrepare(me){ // the text of the lesson, and the time of every s
     if(!A){ytSay('הכתוביות לא תואמות לדף הזה, ולכן הסנכרון משוער. אפשר לדייק עם 📍.'); return}
     let lo=Math.min(A.a,head.length); for(let k=lo;k<head.length;k++) if(A.T[k+1]-A.T[k]<2) lo=k+1;      // of the daf before, only what is really taught
     const hi=Math.max(A.z+1,lo+1); me.S=Q.slice(lo,hi); me.auto=A.T.slice(lo,hi); me.g0=A.g; me.k=-1;
-    if(old) me.m=me.m.filter(m=>{const k=me.S.findIndex(x=>x.ref===m[0]&&x.i===m[1]); return k>=0&&Math.abs(me.auto[k]-m[2])<45});      // marks from the time when an advertisement could spoil them
-    ytSaveMark({a:me.auto,g:A.g,q:me.S.map(x=>[x.ref,x.i,x.len]),m:me.m,v:2}); ytTimes(); ytSay('✓ מסונכרן לפי הכתוביות'); setTimeout(()=>{if(yt===me&&$('#ytMsg').textContent[0]==='✓') ytSay('')},4000);
+    if(old) near();      // marks from the time when an advertisement could spoil them
+    ytSaveMark({a:me.auto,g:A.g,q:me.S.map(x=>[x.ref,x.i,x.len]),m:me.m,v:3}); ytTimes(); await far(); ytSay('✓ מסונכרן לפי הכתוביות'); setTimeout(()=>{if(yt===me&&$('#ytMsg').textContent[0]==='✓') ytSay('')},4000);
   }catch(e){if(yt===me&&old) ytSay(''); else if(yt===me) ytSay(`לא הצלחתי לקרוא את הכתוביות (${e.message}). הסנכרון משוער, ואפשר לדייק עם 📍.`)}
 }
 function ytTimes(){ // the basic times, bent through the marks that were made by hand
@@ -2110,11 +2137,13 @@ function ytTimes(){ // the basic times, bent through the marks that were made by
 let ytHand=0; // when the reader last moved the text himself
 for(const n of ['wheel','touchmove','pointerdown','keydown']) $('#textPane').addEventListener(n,()=>{ytHand=Date.now()},{passive:true});
 function ytFollow(){ // twice a second: is the text where the lesson is? (checked every time, so a step that was missed is made up for)
-  if(!yt) return; const say=t=>{const b=$('#ytSync'); if(b.textContent!==t) b.textContent=t};
+  if(!yt) return; ytPins(); const say=t=>{const b=$('#ytSync'); if(b.textContent!==t) b.textContent=t};
   // the real length of the lesson: at first the player may give that of an advertisement, or of the video before
   const D=ytP&&ytP.getDuration?ytP.getDuration():0;
   if(D&&yt.S.length&&Math.abs(D-(yt.dur||0))>2){if(yt.dNew!==D){yt.dNew=D; yt.dN=0} else if(++yt.dN>=4&&(D>(yt.dur||0)||!yt.auto)){yt.dur=D; ytTimes()}} else yt.dNew=0;
+  if(ytPinT!==null){say('📍 בחר קטע'); return}
   if(!yt.on){say('🔗 לא מסונכרן'); return}
+  if(ytAd()){say('📢 פרסומת · הטקסט ממתין'); return}
   const st=ytP&&ytP.getPlayerState?ytP.getPlayerState():null;
   if(!yt.T.length){say('🔗 מכין סנכרון…'); return}
   if(st!==1){say(st===2||st===0||st===5?'🔗 השיעור עצור':st===3?'🔗 הסרטון נטען…':'🔗 ממתין לנגן'); return}
@@ -2138,13 +2167,35 @@ function ytFollow(){ // twice a second: is the text where the lesson is? (checke
       if(Math.abs(d)>1&&Math.abs(d)<40){keyHold=true; pane.scrollTop+=d}}
   }finally{yt.own=false}
 }
+// in an advertisement the player's clock is that of the advertisement
+function ytAd(){const p=ytP&&ytP.playerInfo&&ytP.playerInfo.progressState, D=ytP&&ytP.getDuration?ytP.getDuration():0; return !!(p&&p.duration>0&&D>0&&Math.abs(p.duration-D)>5)}
+const ytClock=s=>`${Math.floor(s/60)}:${String(Math.round(s)%60).padStart(2,'0')}`;
+const ytLen=h=>noNikud(stripHtml(h)).replace(/[^א-ת]/g,'').length+15;
+// a segment that the timing does not know (the lesson opened with the end of the daf before, or went on to the next one) is joined to it
+async function ytReach(me,ref,i){
+  if(!me.S.length) return false; if(me.S.some(x=>x.ref===ref&&x.i===i)) return true;
+  const get=r=>fetchText(r).then(textToPage).catch(()=>null), row=(p,a,b)=>p.segs.slice(a,b).map((h,j)=>({ref:p.ref,i:a+j,len:ytLen(h)}));
+  const p=await get(ref), F=me.S[0], L=me.S.at(-1); if(!p||!p.segs[i]) return false; let front=[], back=[];
+  if(ref===F.ref&&i<F.i) front=row(p,i,F.i);
+  else if(ref===L.ref&&i>L.i) back=row(p,L.i+1,i+1);
+  else if(p.next===F.ref){const f=F.i?await get(F.ref):null; front=[...row(p,i),...(f?row(f,0,F.i):[])]}
+  else if(p.prev===L.ref){const l=await get(L.ref); back=[...(l?row(l,L.i+1):[]),...row(p,0,i+1)]}
+  else return false;
+  if(yt!==me) return false;
+  if(me.auto){const A=me.auto, z=A.at(-1), d=Math.max(me.dur||0,z+20); me.auto=[...front.map((x,j)=>A[0]*j/front.length),...A,...back.map((x,j)=>z+(d-z)*(j+1)/(back.length+1))]}
+  me.S=[...front,...me.S,...back]; me.k=-1; ytTimes(); return true}
+function ytPins(){ // 📌 beside every segment that was pinned
+  const m=yt&&cur&&yt.m||[]; document.querySelectorAll('#textPane .seg[data-i]').forEach(s=>s.classList.toggle('pinned',m.some(x=>x[0]===cur.ref&&x[1]===+s.dataset.i)));
+  const b=$('#ytPin'), w=!!yt&&ytPinT!==null, t=w?'📍':m.length?'📌':'📍'; if(b.textContent!==t) b.textContent=t; b.classList.toggle('wait',w); b.classList.toggle('set',!w&&m.length>0);
+  document.documentElement.classList.toggle('pinwait',w)}
 function ytPicked(i){ // the learner chose a segment: a mark for the timing, or a jump in the lesson
-  if(!yt||yt.own||!cur||!yt.S.length) return; const k=yt.S.findIndex(x=>x.ref===cur.ref&&x.i===i); if(k<0) return;
+  if(!yt||yt.own||!cur||!yt.S.length) return; const k=yt.S.findIndex(x=>x.ref===cur.ref&&x.i===i);
+  if(k<0){if(ytPinT!==null){const me=yt,ref=cur.ref; ytReach(me,ref,i).then(ok=>{if(yt!==me||ytPinT===null||cur.ref!==ref) return; ok?ytPicked(i):toast('הקטע הזה רחוק מהשיעור. בחר קטע מהדף שהרב לומד',3500)})} return}
   if(ytPinT!==null){
     yt.m=(yt.m||[]).filter(m=>!(m[0]===cur.ref&&m[1]===i)&&Math.abs(m[2]-ytPinT)>3); yt.m.push([cur.ref,i,Math.round(ytPinT*10)/10]);
     // a new mark wins over older ones that contradict it
     yt.m=yt.m.filter(m=>{const j=yt.S.findIndex(x=>x.ref===m[0]&&x.i===m[1]); return j===k||(j<k?m[2]<ytPinT:m[2]>ytPinT)});
-    const at=Math.round(ytPinT); ytPinT=null; yt.k=k; yt.wait=0; yt.on=true; ytSaveMark({m:yt.m}); ytTimes(); ytPaint(); ytSay(`✓ הסנכרון תוקן ומופעל: ${bookOf(cur.ref).kind==='talmud'?'קטע':'פסוק'} ${numLabel(i)} נאמר ב־${Math.floor(at/60)}:${String(at%60).padStart(2,'0')}`); return}
+    const at=Math.round(ytPinT); ytPinT=null; yt.k=k; yt.wait=0; yt.on=true; ytSaveMark({m:yt.m}); ytTimes(); ytPaint(); ytSay(''); toast(`📌 ננעץ: ${bookOf(cur.ref).kind==='talmud'?'קטע':'פסוק'} ${numLabel(i)} ב־${ytClock(at)}. מכאן הטקסט הולך עם השיעור`,4000); return}
   if(yt.on&&k!==yt.k&&ytP&&ytP.seekTo){yt.k=k; yt.wait=Date.now()+2500; ytP.seekTo(Math.max(0,yt.T[k]),true)}
 }
 function ytHold(f){if(yt) yt.own=true; try{f()}finally{if(yt) yt.own=false}}      // choosing a segment without moving the lesson
@@ -2152,7 +2203,7 @@ function ytNav(ref,o){ // another page was opened by the learner: the lesson doe
   if(!yt||o.yt||o.anchor) return; if(yt.on&&yt.refs&&!yt.refs.includes(ref)&&!yt.S.some(x=>x.ref===ref)){yt.on=false; ytPaint(); toast('הסנכרון עם השיעור כבוי, כי עברת למקום אחר')} }
 function ytPaint(){
   if(!yt) return; $('#ytTitle').textContent=yt.refs?ytHeRef(yt.refs):yt.title; $('#ytTitle').title=yt.title;
-  $('#ytSync').classList.toggle('on',yt.on); $('#ytPin').classList.toggle('on',ytPinT!==null);
+  $('#ytSync').classList.toggle('on',yt.on); ytPins();
   const b=yt.refs&&bookOf(yt.refs[0]), next=d=>b&&b.kind==='talmud'?ytYoni(TRACTATES[b.idx][0],b.n+d):b&&b.kind==='tanakh'?ytTan(TANAKH[b.idx][0],b.n+d):null, L=ytList&&ytList.findIndex(x=>x.id===yt.id);
   const go=d=>{if(ytList&&L>=0){const x=ytList[L+d]; return x&&(on=>ytOpen(x.id,{title:x.t,on}))} const v=next(d); return v&&(on=>b.kind==='tanakh'?ytOpenTan(TANAKH[b.idx][0],b.n+d,on):ytOpenYoni(TRACTATES[b.idx][0],b.n+d,on))};
   ytFollow(); yt.next=go(1);
@@ -2194,9 +2245,13 @@ new ResizeObserver(fitVideo).observe($('#ytFrame')); new MutationObserver(fitVid
 $('#ytFit').onclick=()=>{const k=(FIT.findIndex(x=>x[0]===(settings.vidFit||''))+1)%FIT.length; fitSet(FIT[k][0]); toast('הסרטון: '+FIT[k][1],1200)};
 fitPaint();
 $('#ytSync').onclick=()=>{if(!yt) return; yt.on=!yt.on; if(yt.on) yt.k=-1; ytPaint()};
-$('#ytPin').onclick=()=>{if(!yt||!ytP||!yt.S.length) return; ytPinT=ytPinT===null?ytP.getCurrentTime():null; ytPaint(); ytSay(ytPinT===null?'':'📍 לחץ עכשיו על הקטע שהרב אומר ברגע הזה')};
+$('#ytPin').onclick=()=>{
+  if(!yt||!ytP||!ytP.getCurrentTime||!yt.S.length){toast('השיעור עוד נטען. נסה שוב בעוד רגע'); return}
+  if(ytPinT!==null){ytPinT=null; ytPaint(); ytSay(''); toast('הנעיצה בוטלה'); return}
+  if(ytAd()){toast('עכשיו פרסומת. נעץ אחרי שהשיעור מתחיל',3500); return}
+  ytPinT=ytP.getCurrentTime(); ytPaint(); ytSay(`📍 ${ytClock(ytPinT)} · לחץ על הקטע שהרב אמר עכשיו. הטקסט מחכה לך`,true)};
 $('#ytReset').onclick=async()=>{ // the marks and the saved times of this lesson are thrown away, and it is timed again from the start
-  const me=yt; if(!me||!ytP||!me.refs) return; const a=ytAll(); if(a[me.id]){for(const k of ['m','a','g','q']) delete a[me.id][k]; LS.set('yt',a)}
+  const me=yt; if(!me||!ytP||!me.refs) return; const a=ytAll(); if(a[me.id]){for(const k of ['m','a','g','q','v']) delete a[me.id][k]; LS.set('yt',a)}
   ytPinT=null; Object.assign(me,{m:[],auto:null,g0:[],g:[],S:[],T:[],k:-1,wait:0,on:true}); ytPaint(); ytSay('↺ מסנכרן מחדש...');
   try{await ytPrepare(me); if(yt===me&&!$('#ytMsg').textContent) ytSay('✓ הסנכרון אופס')}catch(e){if(yt===me) ytFail(e.message)}};
 $('#ytMore').onclick=()=>{const p=$('#ytPick'); if(p.style.display==='none') ytPick(); else p.style.display='none'};
@@ -2263,10 +2318,10 @@ const ytCaps=id=>ytAskExt('caps',{id});
 // every line is scored against every segment by the words they share (rare words count more), and the best way that only goes forward is chosen.
 // A stretch that shares almost nothing with the text (the rabbi adds something of his own) belongs to no segment: the text waits there.
 // Gives {T: when each segment starts, g: [[from,to]] the stretches without text, a,z: the first and last segment that are really said}; `lead` segments come before the daf itself
-function ytAlign(lines,segs,dur,lead){ lead=lead||0;
+function ytAlign(lines,segs,dur,lead,pull){ lead=lead||0;
   // "that is the daf": what comes after it is an addition that only mentions words of the text, so the text stays where it is
-  let stop=0; lines.forEach(([t,x],i)=>{if(stop||t<(dur||0)*.5) return; if(/למעוניינים בהרחבה/.test(x)) stop=t; else if(/עד ל?כאן ה?דף/.test(x)&&i+1<lines.length) stop=lines[i+1][0]});
-  if(stop&&dur-stop>20){const A=ytAlign(lines.filter(l=>l[0]<stop),segs,stop,lead); if(A) A.g.push([stop,dur]); return A}
+  let stop=0; lines.forEach(([t,x],i)=>{if(stop||t<(dur||0)*.5) return; if(/למעוניינים בהרחבה/.test(x)) stop=t; else if(/עד ל?כאן ה?דף(?!.{0,12}עמוד א)/.test(x)) stop=i+1<lines.length?lines[i+1][0]:t});
+  if(stop){const A=ytAlign(lines.filter(l=>l[0]<stop),segs,stop,lead,.1); if(A&&dur-stop>20) A.g.push([stop,dur]); return A}
   const FIN={ך:'כ',ם:'מ',ן:'נ',ף:'פ',ץ:'צ'}, tok=s=>(noNikud(s).replace(/[״"'׳]/g,'').match(/[א-ת]+/g)||[]).map(w=>{w=w.replace(/[ךםןףץ]/g,c=>FIN[c]); const s=w.replace(/[וי]/g,''); return s.length>1?s:w});
   const L=lines.map(([t,x])=>({t,w:tok(x)})).filter(l=>l.w.length), n=segs.length; if(L.length<5||!n) return null;
   const two=w=>w.slice(1).map((x,i)=>w[i]+' '+x), A=segs.map(s=>{const w=tok(s.t); return {w,s:new Set(w),b:new Set(two(w)),x:new Set(tok(s.x||''))}});
@@ -2282,7 +2337,7 @@ function ytAlign(lines,segs,dur,lead){ lead=lead||0;
       let b=-1e9,f=0; for(let q=Math.max(0,s-12);q<=s;q++){const c=jump(s-q); if(B[i-1][q]-c>b){b=B[i-1][q]-c;f=q*2} if(O[i-1][q]-c>b){b=O[i-1][q]-c;f=q*2+1}}
       B[i][s]=b+sc[i][s]; fb[i][s]=f;
       const e=B[i-1][s]-IN, k=O[i-1][s]; O[i][s]=G+Math.max(e,k); fo[i][s]=k>e?s*2+1:s*2}}
-    let s=0,o=0,b=-1e9; for(let k=0;k<n;k++){const c=(n-1-k)*1; if(B[M-1][k]-c>b){b=B[M-1][k]-c;s=k;o=0} if(O[M-1][k]-c>b){b=O[M-1][k]-c;s=k;o=1}}
+    let s=0,o=0,b=-1e9; for(let k=0;k<n;k++){const c=(n-1-k)*(pull||1); if(B[M-1][k]-c>b){b=B[M-1][k]-c;s=k;o=0} if(O[M-1][k]-c>b){b=O[M-1][k]-c;s=k;o=1}}
     const w=[],off=[]; for(let i=M-1;i>=0;i--){w[i]=s; off[i]=o; const p=o?fo[i][s]:fb[i][s]; s=p>>1; o=p&1}
     return {w,off}};
   const near=(i,k)=>Math.max(...sc[i].slice(Math.max(0,k-1),k+3)), w1=walk(-1e6).w, mid=w1.map((k,i)=>near(i,k)).sort((a,b)=>a-b)[M>>1];
