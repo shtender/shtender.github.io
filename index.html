@@ -368,7 +368,7 @@ html.focus #sidBar{display:none}
     <div id="ytBox">
         <div id="ytDrag" title="גרירה: גודל השיעור. לחיצה כפולה: הגודל הרגיל"></div>
         <div id="ytBar"><button id="ytPrev" title="השיעור הקודם">▶</button><b id="ytTitle"></b><button id="ytNext" title="השיעור הבא">◀</button><span style="flex:1"></span>
-          <button id="ytSync" title="מסונכרן: הטקסט הולך עם השיעור, ולחיצה על קטע מקפיצה את השיעור אליו">🔗 מסונכרן</button><button id="ytDark" title="מצב כהה לסרטון בלבד (לא משנה את האתר)">🌙</button><button id="ytFit" title="מילוי החלון: רגיל, מתוח, או מוגדל וחתוך">↔</button><button id="ytPin" title="תיקון הסנכרון: לחץ כאן, ואז על הקטע שנאמר ברגע הזה">📍</button><button id="ytReset" title="איפוס הסנכרון: מוחק את התיקונים שסומנו ב-📍 בשיעור הזה, ומסנכרן מחדש">↺</button><button id="ytMore" title="בחירת שיעור, חיפוש או קישור">☰</button><button id="ytX" title="סגירת השיעור">×</button></div>
+          <button id="ytSync" title="מסונכרן: הטקסט הולך עם השיעור, ולחיצה על קטע מקפיצה את השיעור אליו">🔗 מסונכרן</button><button id="ytDark" title="מצב כהה לסרטון בלבד (לא משנה את האתר)">🌙</button><button id="ytFit" title="מילוי החלון: רגיל, מתוח, או מוגדל וחתוך">↔</button><button id="ytPin" title="תיקון הסנכרון: לחץ כאן, ואז על הקטע שנאמר ברגע הזה">📍</button><button id="ytReset" title="איפוס הסנכרון: מוחק את התיקונים שסומנו ב-📍 בשיעור הזה, ומסנכרן מחדש">↺</button><button id="ytFull" title="מסך מלא: הטקסט והשיעור יחד, ובחזרה (מקש כ)">⛶</button><button id="ytMore" title="בחירת שיעור, חיפוש או קישור">☰</button><button id="ytX" title="סגירת השיעור">×</button></div>
         <div id="ytFrame" style="display:none"></div><div id="ytMsg" style="display:none"></div><div id="ytPick" style="display:none"></div>
       </div>
   </div>
@@ -411,7 +411,7 @@ html.focus #sidBar{display:none}
 </div>
 
 <div id="modal"><div class="box">
-  <h3 style="margin:0">הגדרות <span style="font-size:12px;color:#999;font-weight:400">שטנדר · גרסה 1.3.13</span></h3>
+  <h3 style="margin:0">הגדרות <span style="font-size:12px;color:#999;font-weight:400">שטנדר · גרסה 1.3.14</span></h3>
   <fieldset id="fontBox" style="border:1px solid var(--line);border-radius:10px;margin:10px 0 0;padding:6px 12px 10px">
     <legend style="font-weight:600;font-size:14px;padding:0 4px">🔤 גופן וגודל (נשמר מיד)</legend>
     <label>גופן הגמרא והפסוקים <select id="setTf"></select></label>
@@ -1871,6 +1871,7 @@ function setFocus(on){
   dispatchEvent(new Event('resize'));
 }
 $('#focusBtn').onclick=()=>setFocus(true);
+$('#ytFull').onclick=()=>setFocus(!document.documentElement.classList.contains('focus'));   // the text and the lesson together
 // leaving full screen with the phone's back button also brings the menus back
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&fsByUs){fsByUs=false;setFocus(false)}});
 (()=>{let t=0,x=0,y=0;
@@ -2056,7 +2057,7 @@ async function ytOpen(id,o){ // o: refs, title, play
     $('#ytFrame').style.display=''; clearInterval(ytTick);
     if(ytP&&ytP.loadVideoById) ytP.loadVideoById(id);
     else{ytP=null; $('#ytFrame').innerHTML='<div id="ytHole"></div>';
-      ytP=new Y.Player('ytHole',{width:'100%',height:'100%',videoId:id,playerVars:{autoplay:1,playsinline:1,rel:0,hl:'iw'},
+      ytP=new Y.Player('ytHole',{width:'100%',height:'100%',videoId:id,playerVars:{autoplay:1,playsinline:1,rel:0,fs:0,hl:'iw'},
         events:{onError:e=>yt&&ytFail(e.data===101||e.data===150||e.data===153?'הסרטון הזה לא מאפשר ניגון מחוץ ליוטיוב.':'הסרטון לא נטען.'),onReady:e=>e.target.playVideo(),
           onStateChange:e=>{if(e.data===1){rdStop();asSet(false);dwellClear()} if(e.data===0) ytEnded(); if(e.data===5||e.data===1||e.data===3) ytGotList()}}})}
     ytTick=setInterval(ytFollow,500);
@@ -2183,7 +2184,9 @@ function fitVideo(){
   if(!v){f.style.cssText=''; return}
   // the player gets the shape of the picture itself (so it adds no edges), as large as fits or covers, and is then pulled to the window
   const w=v==='fill'?Math.min(W,H*16/9):Math.max(W,H*16/9), h=w*9/16;
-  f.style.cssText=`position:absolute;left:${(W-w)/2}px;top:${(H-h)/2}px;width:${w}px;height:${h}px;`+(v==='fill'?`transform:scale(${W/w},${H/h})`:'')}
+  f.style.cssText=`position:absolute;left:${(W-w)/2}px;top:${(H-h)/2}px;width:${w}px;height:${h}px;`+(v==='fill'?`transform:scale(${W/w},${H/h})`:'pointer-events:none')}
+// enlarged, the player is larger than its window, and its hidden part could take the clicks of the buttons around it. So it takes none, and a click on the video plays or pauses
+$('#ytFrame').addEventListener('click',()=>{if((settings.vidFit||'')!=='cover'||!ytP||!ytP.getPlayerState) return; if([1,3].includes(ytP.getPlayerState())) ytP.pauseVideo(); else ytP.playVideo()});
 new ResizeObserver(fitVideo).observe($('#ytFrame')); new MutationObserver(fitVideo).observe($('#ytFrame'),{childList:true,subtree:true});
 $('#ytFit').onclick=()=>{const k=(FIT.findIndex(x=>x[0]===(settings.vidFit||''))+1)%FIT.length; fitSet(FIT[k][0]); toast('הסרטון: '+FIT[k][1],1200)};
 fitPaint();
@@ -2237,7 +2240,7 @@ async function ytPlaylist(l,v){ // the player itself knows what is in a playlist
   ytShow(true); ytSay('פותח את הפלייליסט...'); clearInterval(ytTick); yt=null; ytList=null;
   try{const Y=await ytLoadApi(); $('#ytFrame').style.display=''; if(ytP){try{ytP.destroy()}catch{} ytP=null}
     ytWantList={v}; $('#ytFrame').innerHTML='<div id="ytHole"></div>';
-    const f=ytWantList; ytP=new Y.Player('ytHole',{width:'100%',height:'100%',playerVars:{listType:'playlist',list:l,playsinline:1,rel:0,hl:'iw'},events:{onReady:()=>{let n=0; const w=()=>{if(ytWantList!==f) return; ytGotList(); if(ytWantList===f&&++n<24) setTimeout(w,500); else if(ytWantList===f){ytWantList=null; ytFail('הפלייליסט לא נטען. ייתכן שהוא פרטי.')}}; w()},
+    const f=ytWantList; ytP=new Y.Player('ytHole',{width:'100%',height:'100%',playerVars:{listType:'playlist',list:l,playsinline:1,rel:0,fs:0,hl:'iw'},events:{onReady:()=>{let n=0; const w=()=>{if(ytWantList!==f) return; ytGotList(); if(ytWantList===f&&++n<24) setTimeout(w,500); else if(ytWantList===f){ytWantList=null; ytFail('הפלייליסט לא נטען. ייתכן שהוא פרטי.')}}; w()},
       onStateChange:e=>{if(e.data===1){rdStop();asSet(false);dwellClear()} ytGotList()},onError:()=>{if(yt) ytFail('הסרטון לא נטען.')}}})}
   catch(e){ytFail(e.message)}
 }
