@@ -338,12 +338,12 @@ html.focus #sidBar{display:none}
     <div id="ytBox">
         <div id="ytDrag" title="גרירה: גודל השיעור. לחיצה כפולה: הגודל הרגיל"></div>
         <div id="ytBar"><button id="ytPrev" title="השיעור הקודם">▶</button><b id="ytTitle"></b><button id="ytNext" title="השיעור הבא">◀</button><span style="flex:1"></span>
-          <button id="ytSync" title="מסונכרן: הטקסט הולך עם השיעור, ולחיצה על קטע מקפיצה את השיעור אליו">🔗 מסונכרן</button><button id="ytDark" title="מצב כהה לסרטון בלבד (לא משנה את האתר)">🌙</button><button id="ytFit" title="מילוי החלון: רגיל, מתוח, או מוגדל וחתוך">↔</button><button id="ytPin" title="תיקון הסנכרון: לחץ כאן, ואז על הקטע שנאמר ברגע הזה">📍</button><button id="ytMore" title="בחירת שיעור, חיפוש או קישור">☰</button><button id="ytX" title="סגירת השיעור">×</button></div>
+          <button id="ytSync" title="מסונכרן: הטקסט הולך עם השיעור, ולחיצה על קטע מקפיצה את השיעור אליו">🔗 מסונכרן</button><button id="ytDark" title="מצב כהה לסרטון בלבד (לא משנה את האתר)">🌙</button><button id="ytFit" title="מילוי החלון: רגיל, מתוח, או מוגדל וחתוך">↔</button><button id="ytPin" title="תיקון הסנכרון: לחץ כאן, ואז על הקטע שנאמר ברגע הזה">📍</button><button id="ytReset" title="איפוס הסנכרון: מוחק את התיקונים שסומנו ב-📍 בשיעור הזה, ומסנכרן מחדש">↺</button><button id="ytMore" title="בחירת שיעור, חיפוש או קישור">☰</button><button id="ytX" title="סגירת השיעור">×</button></div>
         <div id="ytFrame" style="display:none"></div><div id="ytMsg" style="display:none"></div><div id="ytPick" style="display:none"></div>
       </div>
   </div>
   <div id="asCtl"><button id="asPlay" title="עצור / המשך (רווח)">⏸</button><button id="asSlow" title="לאט יותר (מקש ↑)">−</button><span id="asSpd"></span><button id="asFast" title="מהר יותר (מקש ↓)">+</button><button id="asClose" title="סגור גלילה אוטומטית">×</button></div>
-  <div id="rdCtl"><button id="rdPlay" title="עצור / המשך (רווח)">⏸</button><button id="rdSlow" title="לאט יותר (מקש ↑)">−</button><span id="rdSpd"></span><button id="rdFast" title="מהר יותר (מקש ↓)">+</button><button id="rdLangBtn" title="שפת ההקראה: עברית, אנגלית או שתיהן"></button><button id="rdClose" title="סיום ההשמעה (Esc)">×</button></div>
+  <div id="rdCtl"><button id="rdPlay" title="עצור / המשך (רווח)">⏸</button><button id="rdSlow" title="לאט יותר (מקש ↑)">−</button><span id="rdSpd"></span><button id="rdFast" title="מהר יותר (מקש ↓)">+</button><button id="rdLangBtn" title="שפת ההקראה: עברית, אנגלית או שתיהן"></button><button id="rdEdge" title="להמשיך מכאן בדפדפן Edge, עם הקולות הטבעיים הילה ואברי" style="display:none">Edge ↗</button><button id="rdClose" title="סיום ההשמעה (Esc)">×</button></div>
   <div id="divider"></div>
   <aside id="side">
     <div id="commPage" class="tabpage on"></div>
@@ -381,7 +381,7 @@ html.focus #sidBar{display:none}
 </div>
 
 <div id="modal"><div class="box">
-  <h3 style="margin:0">הגדרות <span style="font-size:12px;color:#999;font-weight:400">חברותא תנ״ך וגמרא · גרסה 1.3.7</span></h3>
+  <h3 style="margin:0">הגדרות <span style="font-size:12px;color:#999;font-weight:400">חברותא תנ״ך וגמרא · גרסה 1.3.10</span></h3>
   <fieldset id="fontBox" style="border:1px solid var(--line);border-radius:10px;margin:10px 0 0;padding:6px 12px 10px">
     <legend style="font-weight:600;font-size:14px;padding:0 4px">🔤 גופן וגודל (נשמר מיד)</legend>
     <label>גופן הגמרא והפסוקים <select id="setTf"></select></label>
@@ -1244,15 +1244,54 @@ const RD_ABBR={"ר":'רבי',"וכו":'וכולי',"וגו":'וגומר',"אפי
 function rdText(html){ // what is written -> what should be said
   const t=document.createElement('template'); t.innerHTML=String(html||'').replace(/<br\s*\/?>/gi,' ');
   t.content.querySelectorAll('.vn,.mam-kq-k,.mam-spi-pe,.mam-spi-samekh,.footnote,.footnote-marker,.why,.src,script,style').forEach(x=>x.remove());
-  let s=t.content.textContent.replace(/[\u0591-\u05AF\u05BD]/g,'').replace(/[\u05BE\u05C0]/g,' ').replace(/\{[פסרש]\}/g,' ').replace(/[\[\]{}]/g,'')
+  let s=t.content.textContent.replace(/[\u0591-\u05AF\u05BD\u034F\u200C-\u200F]/g,'').replace(/[\u05BE\u05C0]/g,' ').replace(/\{[פסרש]\}/g,' ').replace(/[\[\]{}]/g,'')
     .replace(/[\u05F4“”]/g,'"').replace(/[\u05F3‘’]/g,"'");
-  const M='[\\u05B0-\\u05C7]*', nm=settings.rdName==='hashem';
+  const M='[\\u05B0-\\u05BC\\u05C1\\u05C2\\u05C7]*', nm=settings.rdName==='hashem';
   // the Name is not read as it is spelled
-  s=s.replace(new RegExp(`(^|[^\\u05D0-\\u05EA\\u05B0-\\u05C7])((?:[ושהבכלמד]${M}){0,3})(י${M}ה${M}ו(${M})ה${M}|י${M}י${M}|ה')(?![\\u05D0-\\u05EA"'])`,'g'),
-    (_,a,p,n,vav)=>a+p+(nm||n==="ה'"?'השם':/\u05B4/.test(vav||'')?'אֱלֹהִים':'אֲדֹנָי'));
+  s=s.replace(new RegExp(`(^|[^\\u05D0-\\u05EA\\u05B0-\\u05C7])((?:[ושהבכלמד]${M}){0,3})(י${M}ה${M}ו(${M})ה${M}|י${M}י${M}|ה')(?![\\u05D0-\\u05EA\\u05B0-\\u05BC\\u05C1\\u05C2\\u05C7"'])`,'g'),
+    (_,a,p,n,vav)=>a+p+(nm||n==="ה'"?'השם':/\u05B4/.test(vav||'')?'אֱלֹהִים':/\u05B7$/.test(p)?'אדֹנָי':'אֲדֹנָי'));
   s=s.replace(/(^|[^\u05D0-\u05EA\u05B0-\u05C7"'])([\u05D0-\u05EA]+(?:"[\u05D0-\u05EA]|'(?![\u05D0-\u05EA])))/g,(m,a,w)=>{const x=RD_ABBR[w.replace(/'$/,'')]; return x?a+x:m});
   return s.replace(/\s+/g,' ').trim();
 }
+// The Windows voice "Asaf" reads some spellings wrongly (Torah as "tevora", the Name as "edonay", a left-dotted shin without vowels as sh).
+// rdAsaf writes each word the way this voice reads it right; checked against the sounds it makes for the whole book of Psalms. Other voices get the text as it is.
+const RD_SIN='אביsרא אבsמים אבsר אבsרא אבsריה אדsעיר אורsה אחפs אחsך איsראל אכבsים אלעsה אמעsה אמעsר אעsבי אעsה אעsך אעsנה אעsרה אעsרון אעsרנו אעsרת אפרוs אפsעה אקsקsת ארs ארsה ארsתי ארתחשsתא אsא אsאנו אsביע אsביעהו אsביעך אsבעה אsגבהו אsדה אsוחח אsונא אsחה אsחק אsיג אsיח אsיחה אsים אsימה אsימך אsימם אsימנה אsימנו אsיפתא אsיs אsכילה אsכילך אsמאל אsמח אsמחה אsנא אsפמיה אsפתא אsפתיה אsרוף אsריאל אsתרוף אתפsתיה בבsמים בוsם ביsרא ביsריה ביsרני במsוי במsכתו בנגsיהם בניsואיה בעיsורייתא בעsותי בעsותך בעsיו בעsיית בעsרי בעsתו בקsקsתיך בsדי בsדתם בsה בsוא בsומו בsומי בsונאיו בsורות בsורתא בsחי בsחקו בsיבה בsיד בsיער בsכות בsכל בsכרך בsלמתו בsמאלא בsמחתה בsמחתו בsמיו בsמיכה בsמלה בsנאה בsעפים בsערה בsפמות בsפתותיהם בsק בsקא בsר בsרא בsרו בsרי בsרייהו בsרך בsרם בsרנו בתלאsר בתלsר בתפsם דאsבען דבsמים דומsק דמsק דמsתרגא דעsיראה דקsריף דרמsק דsבעא דsה דsח דsמאלא דsמאליה דsערי דsק דתפיs האsגנו האsיגנו האsראלי הבsור הבsם הבsמים היחs המפsעה המsור המsיא המsכילים המsכלים המsרת המsתכר המתיחsים הנגs העsותו העsרי הקsות הרמsת הsבכות הsבעת הsג הsגו הsדים הsדרות הsדת הsה הsהרנים הsחה הsחק הsיאה הsיאוהו הsיגה הsיגו הsיגוה הsיגוני הsיחם הsימי הsיער הsירו הsכיל הsכילו הsכל הsכלתי הsלו הsליו הsמאלי הsמילי הsמלה הsמת הsנאה הsעירם הsעירתה הsערה הsק הsר הsרגים הsרופים הsרפין הsתרר התחפs התיחs התיחsו התיחsם התעsקו ואבsרה ואעs ואפרs ואפרsה וארsתיך ואsחט ואsיאך ואsיגם ואsמאילה ואsראל ואsראלה ואsרף ואתפs ובהנsאם ובפרsכם ובsלמות ובsמים ובsעירין ובsער ובsרת והנגsים והנsאם והsגנו והsגתם והsורט והsיגוך והsיגך והsיקו והsמתיהו וחיפוs וחפsתי וחsופי ויבsם ויוsם ויחsוף ויחsף וייsם וינsאהו וינsאם ויעsוני ויעsי ויעsם ויפרsהו ויsאה ויsאם ויsג ויsגו ויsגם ויsדד ויsטם ויsטמהו ויsטמני ויsיא ויsימאל ויsימה ויsימהו ויsימני ויsכרני ויsם ויsמה ויsמהו ויsמו ויsנאה ויsערהו ויsרפה ויsרפוה ויsרפם ויsתער ויsתרו ויתפsה ויתפsום ויתפsם וכמsמרות וכsדי ולהsמיל ולחsוף ולעsרו ולsבוע ולsטר ולsכירך ולsעירו ומעsרותן ומרפs ומsאכם ומsביע ומsימין ומsכילי ומsכילים ומsכלים ומsמאלים ומsמאלם ומsנאתו ומsקרות ומsרדין ומsתכר ונגsיך ונעs ונעsנה ונפרs ונפרsו ונsאום ונsאם ונsו ונsמח ונsרפיה ונתפsם ועsאתו ועsיית ועsיתיהו ועsיתינהו ועsרן ועsת ועsתי ופרsי ורמsים וsא וsבוע וsבעתם ושבsה וsדרת וsדת וsדתיה וsה וsהדי וsומת וsחק וsטי וsיבה וsכור וsכל וsכלות וsכלתנו וsכתי וsלמא וsלמון וsלמות וsמחתים וsמחתם וsמלה וsמלתנו ושמsיאין וsמת וsמתו וsמתיה וsמתים וsמתם וsנאה וsעירה וsערה וsערי וsפח וsפני וsפתות וsפתותי וsק וsר וsרותיהם וsריך וsריכם וsרין וsרפוה וsרפום וsרפן וsרפת וssן וssתי ותופsין ותפsוהו ותפsקי ותפsתי ותsאהו ותsאנה ותsבע ותsימי ותsכל ותsם ותsמם ותsנא ותתפsהו חיפsתי חפיsת חפs חפsו חרsיה חsוכי חsופא חsופה חsכתי חsף חsפא חsפי חsפתי טרsיים יבsרו יחפs יחפsו יחsך ינsא ינsאו ינsאוהו ינsוא יעs יעsה יעsהו יעsו יעsוה יעsון יעsיאל יעsנה יעsנו יפרs יפרsו יפsה יsא יsאהו יsאו יsאום יsאונך יsאנה יsאנו יsאני יsביעך יsביעם יsבעו יsבעון יsבעך יsבעני יsברון יsגא יsגב יsגבך יsגיב יsוחח יsום יsוs יsחק יsחקו יsט יsטמוני יsטמנו יsטנוני יsיג יsיגו יsיגון יsיגם יsיח יsיחו יsיחנה יsים יsימו יsימך יsימם יsיק יsיs יsיsו יsכור יsכיל יsכילו יsכיר יsכירנו יsכרו יsמח יsמחו יsמחנה יsמך יsמני יsנאו יsנאך יsערו יsערנו יsפוק יsפיקו יsפק יsראל יsראלה יsראלי יsראלים יsראלית יsרגו יsרטו יsרף יsרפו יsרפוני יsרפנו יssום יssכר יsתרגו יתבsר יתחפs יתנsא יתפs יתפsו יתsם יתsמון כבsי כבsם כבsרן כבsת כיsראליות ככבs כמsוי כעsיית כפsע כרsו כsב כsבה כsבים כsדאה כsדאי כsדאין כsדיות כsדיי כsדיים כsדים כsדימה כsה כsורפי כsלמה כsמחך כsמחתך כsמלה כsעירם כsק כsרפת כשתנsאי כתפsכם לבsם לבsמים לבsרייכו להיעsות להsביע להsכילך להsכילם להsתכר להתבsם ליעsות ליsרוף ליsרפינהו לכשתעsי לכשתsא למsיא למsמאילים למsנייה לעsוייה לעsותו לעsותם לעsותן לעsת לעsתו לעsתכם לעsתם לפרsים לsביא לsדרת לsוח לsומו לsונאיו לsחות לsחק לsטנו לsיבה לsיד לsיח לsכוי לsכור לsכים לsכל לsמאלא לsמאליה לsמוח לsנא לsנאותו לsנאתו לsניאה לsעירם לsק לsר לsרא לsרי לsרפינהו לsרפת לsררה לתפsם מבsם מבsרין מבsרן מבsרני מבsרת מהsתרע מוsכרת מחיפוs מכמs מכעs ממעsנו ממsרקה מעוsר מעוsרות מעוsרין מעsיהו מעsיהן מעsיו מעsיכם מעsין מעsרא מעsרו מעsרותיו מעsרותיכם מעsרי מעsרן מעsרתיכם מעsת מעsתי מפלsי מפרsך מsא מsאה מsאוי מsאותיכם מsאם מsאן מsביעו מsביען מsבעא מsבען מsגב מsגבו מsגבי מsגת מsוא מsואות מsוכתו מsומי מsורה מsורטטת מsוsה מsוsי מsחיקים מsחק מsחקות מsחקים מsחקין מsטמה מsיאה מsיאים מsיאין מsיגהו מsיחין מsימים מsיs מsכיל מsכירים מsכירין מsכית מsכיתו מsכיתם מsכל מsכרתי מsכרתך מsמאלא מsמאליה מsמחתו מsנאה מsנאתיך מsניאי משניsאו מsערתו מsפח מsר מsרי מsרכת מsרפת מsתו מsתכל מsתכרים מsתכרין מsתכרת מתבsמות מתבsמין מתנsאה מתעsרת מתsם נגsי נגsיו נוגs נוsא נוsאות נוsאי נוsאים נוsאין נוsאת נחפsה נחפsו ניעsייה ניsא ניsאו ניsאות ניsאת ניsאתי ניsואין נעsה נעsו נעsות נעsים נעsין נעsית נעsת נעsתה נרפs נsא נsאה נsאו נsאות נsאי נsאים נsאך נsאת נsאתה נsאתי נsאתיך נsאתיכם נsאתים נsאתם נsאתני נsבעה נsגב נsגבה נsוא נsואה נsואות נsואי נsואים נsואין נsוג נsוי נsיא נsיאה נsיאהם נsיאות נsיאותך נsיאותן נsיאי נsיאיה נsיאיהם נsיאים נsיאם נsיאת נsימה נsיs נsכור נsכר נsכרו נsכרת נsכרתי נsמחה נsערה נsקד נsרוף נsרף נsרפה נsרפו נsרפים נsרפין נsרפת נsרפתי נsתכרו נsתרוף נתנsא נתפs נתפsה נתפsו נתפsת עוsה עוsהו עוsו עוsות עוsי עוsיהם עוsים עוsין עיsבא עיsור עיsורא עיsורו עיsורי עיsורין עיsר עמsא עמsי עמsים ערs ערsו ערsותם ערsי ערsנו עsאה עsאו עsאוה עsאוהו עsאום עsאוני עsאל עsאם עsאן עsאני עsב עsבא עsבות עsבי עsבים עsבין עsבם עsה עsהאל עsהו עsו עsוהו עsוי עsויה עsויות עsויין עsוים עsוין עsוני עsור עsורי עsות עsותה עsותכם עsי עsיאל עsיה עsיהם עsיות עsיותיו עsייה עsיינהו עsייתה עsייתו עsייתן עsיך עsים עsינהו עsינו עsירי עsירית עsירת עsית עsיתה עsיתו עsיתוני עsיתי עsיתיו עsיתם עsיתן עsיתני עsך עsם עsני עsר עsרה עsרון עsרונו עsרונות עsרונים עsרונן עsרות עsריה עsרים עsרין עsרינהו עsרית עsרנים עsרת עsרתם עsתה עsתני פורsי פרוsה פרsות פרsתי פsה פsליא פsק פsתה קימוs קמוs קמsונים קמsנים קsוואות קsותיו קsיטה קsקsים קsקsת רומs רמs sא sאהו sאו sאוני sאור שאעsה שאפרוs sאת sאתו sאתי שבבsרו sביעה שביsראל sבכא sבכה sבכים sבמה sבעו sבעך sבענא sבענו sבעתי sבעתך sבעתן שבsדה שבsדות שבsכירות שבsכר שבsעירה שבsרו sגוב sגובלי sגיא sגיאן sדה sדהו sדות sדותיהם sדותיהן sדותיו sדותיך sדותיכם sדך sדתיהם sדתינו sה שהבsר sהדותא שהנוsא שהנsיא שהעוsה שהsאור שהsדה שהsוכר שהsטן שהsיא שהsיאה שהsיאו שהsיאתה שהsכיר שהsמחה שהsעורים שהsריפה sובע sובעא sוחקות sוטני sוכא sוכה sוכו sוכי sוכר sוכרות sוכרין sוכרת sוכרתו sוכת sוכתים sומה sונא sונאו sונאי sונאיהם sונאיהן sונאין sונאך sונאן sונאני sורף sורפה sורפו sורפין sורפן sורק sורקה sורר sוs שוsתי sחוק sחיף sחקת sחקתי sטית sטן sטנא sטנה sטני sיאו sיאור sיאן sיבתו sיבתי sיבתך sיג sיו sיחה sיחו sיחי sיחים sיחק sיחת sיחתי sיחתן sיין sים sימה sימו sימני שיעsה שיעsו שיעsר sיפוותיה sיפתא sירטוט sירטון sירפה sיsו sיsי שיsימוני שיsכור שיsכיר שיsעיר שיsראל sך sכה sכו sכורה sכיה sכיות sכין sכיר sכירה sכירו sכירות sכירותיה sכירי sכר sכרה sכרו sכרי sכריה sכרים sכרכם sכרם sכרן sכרתיך sכת sלוים sלמותי sלמותינו sלמת sלמתיהם sלמתיך sלמתיכם sלקונדית sמאול sמאולה sמאולך sמאולם sמאל sמאלה sמאלו sמאלית sמאלך sמהו sמוחי sמוך sמוני sמח sמחה sמחהו sמחו sמחוך sמחות sמחי sמחים sמחין sמחם sמחנו sמחת sמחתי sמחתכם sמחתני sמלאי sמלות sמלת sמלתו sמלתיו sמלתיך sמלתיכם sמלתך sמלתם שמעsה שמעsות שמעsיה שמעsיהן שמעsיו שמעsר שמעsרין שמsאן שמsחק שמsיאה שמsיאתו שמsים שמsימים שמsכיר sמתהו sמתי sמתיו sמתיך sמתני שמתנsא sנאהו sנאו sנאוני sנאותיך sנאי sנאיהון sנאיהם sנאיו sנאיך sנאיכם sנאינו sנאך sנאת sנאתה sנאתי sנאתיה sנאתיהו sנאתיו sנאתים sנאתם sנאתני sנואה sנואות sנואי שנוsא שנוsאין sניר שניsא שניsאת שנעsה שנעsו שנעsים שנעsית שנעsת שנsא שנsאו שנsאת שנsאתי שנsאתם שנsואה שנsכר שנsכרת שנsרף שנsרפה שנתפsה sעורה sעורים sעורין שעוsה שעוsות שעוsים שעוsין sעיר sעירי sעירים sעירת sעפי sערו sערום sערות sערותיו sערין sערך sערן sערת sערתא שעsאה שעsאו שעsאוה שעsאום שעsאן שעsאני שעsה שעsו שעsוי שעsויים שעsויין שעsית שעsיתו שעsיתי שעsיתם שעsתה sפא sפה sפוותה sפוותיה sפוני sפותיה sפם sפמו sפמי sפקו sפת sפתו sפתותיו sפתותיך sפתותיכם sפתי sפתיה sפתיהם sפתיו sפתיך sפתים sפתימו sפתינו sפתם sק sקו sקיהם sקיך sקים sקין sקך sקם sר sראצר sרד sרדו sרה sרוג sרוט sרוך sרוע sרוף sרופה sרופות sרופין sרוקיה sרוקים sרות sרותיה sרח sרט sרטוט sרטון sרטת sריג sריגים sריגם sריד sרידו sרידי sרידים sריה sריהו sריהם sריו sריטה sריטות sרים sרינו sריף sריפה sריפות sריפת sריפתה sריפתו sרכם sרעפי sרעתא sרף sרפה sרפו sרפות sרפים sרפינן sרפם sרפנו sרפתי sרפתם sרק sרקים sררותא sרתי שsבעתן שsגוב ssו שsוכרין ssון שsונא שsונאים שsונאין שsורף שsורפין שsורפן שsחוק שsחק שsכורה שsכר שsכרו שsכרתם שsמח שsמת שsנואין שsעורין שsער שsפתותיהן שsריטה שsריפתה שsרף שsרפו שss שתופs שתיעsה שתעsה שתעsיה שתעsנה שתפsו שתsים שתsימני תארs תבsר תבsרו תופs תחפsנה תחsוך תחsכי תינsא תיעsה תיsרף תנגsו תנsא תנsאו תנsאנה תעs תעsה תעsהו תעsו תעsון תעsי תעsייה תעsין תעsינה תעsם תעsנה תעsנו תעsר תפוs תפוsתי תפרs תפs תפsה תפsהו תפsו תפsום תפsי תפsיה תפsת תפsתה תפsתם תרמs תרפsון תsא תsאו תsאון תsאי תsאינה תsאם תsאני תsביע תsבענה תsבענו תsגבני תsגיא תsגsגי תsומת תsחק תsטה תsטמני תsיא תsיג תsיגהו תsיגום תsיגם תsיגנו תsיחך תsים תsימו תsימון תsימנו תsימני תsיs תsכיל תsכילו תsככני תsמאילו תsמון תsמח תsמחו תsמחי תsמחנה תsרף תsרפו תsרפון תsרפנה תsרפנו תsתרר תתנsא תתנsאו תתפs תתפsו', RD_SHIN='באשים בהכשרה בהמשכה בושה בושים בישא בכושרות בכישא בכשרות בכשרים בלבושא בלשכה בלשכת במבשיו במשיחה במשיחי במשכו במשקים במשקין במשרה בנשימה בשיבתו בשרותיה דאשא דאשונא דבכשרים דדוושא דוושא דכמישא דכשרה דכשרות דכשרים דלבושא דלישא דלשכת דמדושא דמשכה דמשכיה דמשכין דמשכר דמשלמת דמשקין דמשרי דשריה האשימם הוכשרה הושיבה הכושים הכושר הכשרה הכשרתי הלשכה המושכין המושכת המשורר המשמשים המשפתים המשקים המשקין המשרה העשר העשרת הפרשות הפרשתי השאת השבעו השבעתי השיבתו השפמי השקו השקים השרה התנגשו ואשביעך ובדמשק ובושה ובמשקין ובשכר ובשרים ודשה והושיבה והחשכתי והלשכה והעשר והפשתה והשיבתי והשמתי והשפתים והשקו והשרות ויחשך ויעשנו וישבעני ויתשם וכבשה וכושים וכשים וכשרה וכשרות וכשרים ולבשם ולובשה וליפרשו ולכשריה ולפרשים ולשכה ולשכר ולשכת ומושכין ומישט ומכשרה ומשאה ומשיחה ומשכו ומשכת ומשלמת ומשקו ומשקים ומשקין ומשרה ומשרים ומשתכרים ומשתכרין ונעשין ונשבעה ועשות ופשתה ושחקת ושיאן ושכר ושכרו ושלמת ושנאו ושפם ושרות ושרק כבושה כבושים כבישא כהכשרה כושים כישא כלבושא כלבושה כמושה כמנשיא כמשקין כנושאי כפשתה כשרה כשרות כשרים לאשים לבושא לבושה לבושים לבושם לבישא לבשה להקשות להשביעה להשרות לובשה ליפרשו לכשרים ללובשה ללישא ללשכה ללשכת למושכה למושכו לממשא למשואות למשיחו למשיחי למשכיה למשקין למשרה למשרי לפרושה לשכה לשכרה לשכת לשפא לשקך לשרות לשרים מדמשכה מושכו מושכין מושכת מישא מישחק מישט מכושים מכישא מכשפה מלבשים מלשכה מלשכת ממושק ממשא ממשכה מנשיא משביעה משבעתי משבעתך משוכה משורר משיחה משיחו משיחי משיחתן משכה משכו משכיה משכר משלמת משערין משפם משקו משקים משקין משרה משרק משרתי מתעשר'; let rdSinD=null;
+function rdSin(w){ // a word without vowels: the dot of the left-dotted shin, from a list of known words
+  if(!w.includes('ש')) return w;
+  if(!rdSinD) rdSinD={y:new Map(RD_SIN.split(' ').map(x=>[x.replace(/s/g,'ש'),x.replace(/s/g,'ש\u05C2')])),n:new Set(RD_SHIN.split(' '))};
+  if(rdSinD.y.has(w)) return rdSinD.y.get(w); if(rdSinD.n.has(w)) return w;
+  for(let i=1;i<4&&w.length-i>2&&/[והבכלמד]/.test(w[i-1]);i++) if(rdSinD.y.has(w.slice(i))) return w.slice(0,i)+rdSinD.y.get(w.slice(i));
+  return w}
+function rdAsaf(s){
+  return s.replace(/[\u05D0-\u05EA][\u05D0-\u05EA\u05B0-\u05BC\u05BF\u05C1\u05C2\u05C7]*/g,function(w){
+    if(!/[\u05B0-\u05BB\u05C2\u05C7]/.test(w)) return rdSin(w);
+    var A=[],L=[],o='',i;
+    w.replace(/([\u05D0-\u05EA])([^\u05D0-\u05EA]*)/g,function(_,c,m){A.push({c:c,d:/\u05BC/.test(m),s:/\u05C2/.test(m),n:/\u05C1/.test(m)?'\u05C1':'',v:(m.match(/[\u05B0-\u05BB\u05C7]/)||[''])[0].replace('\u05BA','\u05B9')}); return ''});
+    for(i=0;i<A.length;i++){
+      var a=A[i],b=A[i-1],e=A[i+1];
+      if(a.c==='\u05D0'&&!a.v&&b&&b.v&&e&&e.c!=='\u05D5') continue;
+      if(a.c==='\u05D9'&&!a.v&&!a.d&&b&&b.v==='\u05B5'&&e&&e.c==='\u05EA'&&i===A.length-2&&!e.v) continue;
+      L.push(a)}
+    for(i=0;i<L.length;i++){
+      var u=L[i],p=L[i-1],q=L[i+1],r=L[i+2],v=u.v,c=u.c,d=u.d,add='',last=i===L.length-1;
+      if(c==='\u05D5'&&!v&&d&&!(p&&p.v)){o+='\u05D5\u05BC'; continue}
+      if(c==='\u05D5'&&v==='\u05B9'){o+=!p||!p.v?'\u05D5\u05B9':p.v==='\u05B0'?'\u05D5\u05D5\u05B9':'\u05D1\u05D5\u05B9'; continue}
+      if(v==='\u05B2') v='\u05B7'; if(v==='\u05B1') v='\u05B6';
+      if(v==='\u05B3'||v==='\u05C7'){v=''; add=q&&q.c==='\u05D5'&&!q.v?'':'\u05D5\u05B9'}
+      if(v==='\u05B4'&&q&&r&&q.v==='\u05B0'&&!q.d&&/[\u05D1\u05E4\u05E8\u05D5]/.test(q.c)) add='\u05D9';
+      if((v==='\u05B9'||v==='\u05BB')&&q&&r&&q.v==='\u05B0'&&q.c!=='\u05D5'){add=v==='\u05B9'?'\u05D5\u05B9':'\u05D5\u05BC'; v=''}
+      if(c==='\u05D1'&&!d&&v==='\u05B0'&&q&&q.c==='\u05D9'&&p) c='\u05D5';
+      if(i===L.length-2&&c==='\u05D9'&&!v&&!d&&p&&p.v==='\u05B8'&&q.c==='\u05D5'&&!q.v&&!q.d){o+='\u05D1'; break}
+      if(u.s) c='\u05E1';
+      if(c==='\u05DA'&&d||c==='\u05DB'&&d&&p&&p.v==='\u05B0') c='\u05E7';
+      if(c==='\u05EA'&&p&&q&&i===L.length-2&&q.c==='\u05D5'&&q.v==='\u05B9') c='\u05D8';
+      if(last&&c==='\u05D7'&&!v&&p&&p.v==='\u05B7') c='\u05DB';
+      if(last&&c==='\u05EA'&&v==='\u05B8'&&p&&p.v==='\u05B0') add='\u05D4';
+      o+=c+u.n+(d&&/[\u05D1\u05DB\u05E4\u05E3]/.test(c)?'\u05BC':'')+v+add;
+    }
+    return o});
+}
+const rdIsAsaf=v=>!!v&&/asaf/i.test(v.name);
 function rdChunks(html){ // short pieces: some browsers fall silent in the middle of a long one
   const out=[]; (rdText(html).match(/[^.:?!\u05C3]+[.:?!\u05C3]*/g)||[]).forEach(s=>{
     s=s.trim(); while(s.length>220){let p=s.lastIndexOf(',',220); if(p<60) p=s.lastIndexOf(' ',220); if(p<60) p=220; out.push(s.slice(0,p+1).trim()); s=s.slice(p+1).trim()}
@@ -1312,11 +1351,13 @@ function rdSay(){
   if(!rd) return; rdHush();
   if(rd.k>=rd.q.length){rdNext(); return}
   rdFollow();
-  const tok=rdTok, from=rd.off, u=new SpeechSynthesisUtterance(rd.q[rd.k].t.slice(from)), en=!!rd.q[rd.k].en, v=rdVoice(en);
+  const tok=rdTok, from=rd.off, en=!!rd.q[rd.k].en, v=rdVoice(en), raw=rd.q[rd.k].t.slice(from), said=!en&&rdIsAsaf(v)?rdAsaf(raw):raw, u=new SpeechSynthesisUtterance(said);
+  // where we are, in the text itself: the words are the same ones, only their spelling is different
+  const at=c=>{if(said===raw) return c; let n=said.slice(0,c).split(' ').length-1, p=0; while(n-->0) p=raw.indexOf(' ',p)+1; return p};
   if(v){u.voice=v; u.lang=v.lang} else u.lang=en?'en-US':'he-IL'; u.rate=settings.rdRate||1;
   const bad=()=>{if(tok!==rdTok||!rd) return; rd.run=false; rdHush(); rdPaint(); toast(navigator.onLine?'הקול לא התחיל לדבר. לחץ ▶ כדי לנסות שוב':'הקול הזה צריך אינטרנט, ואין כרגע חיבור',4000)};
   u.onstart=()=>{if(tok===rdTok) clearTimeout(rdT)};
-  u.onboundary=e=>{if(tok===rdTok&&rd&&e.name!=='sentence') rd.off=from+e.charIndex};
+  u.onboundary=e=>{if(tok===rdTok&&rd&&e.name!=='sentence') rd.off=from+at(e.charIndex)};
   u.onend=()=>{if(tok!==rdTok||!rd) return; rd.k++; rd.off=0; rdSay()};
   u.onerror=bad; rdT=setTimeout(bad,12000);
   rdUtter=u; SYN.speak(u);                              // kept in rdUtter: otherwise Chrome may drop it before its end
@@ -1361,6 +1402,8 @@ function rdHelp(none,o){
   const b=$('#rdEnNow'); if(b) b.onclick=()=>{$('#rdModal').style.display='none'; settings.rdLang='en'; LS.set('settings',settings); rdStart(o)};
 }
 $('#rdBtn').onclick=rdGo; $('#sidRd').onclick=rdGo;
+// Edge has natural Hebrew voices: go on there from the same place
+if(/Windows/.test(navigator.userAgent)&&!/Edg\//.test(navigator.userAgent)&&location.protocol.startsWith('http')){$('#rdEdge').style.display=''; $('#rdEdge').onclick=()=>{rdStop(); location.href='microsoft-edge:'+location.href}}
 $('#rdPlay').onclick=rdToggle; $('#rdClose').onclick=rdStop;
 $('#rdSlow').onclick=()=>rdSpeedBy(-.1); $('#rdFast').onclick=()=>rdSpeedBy(.1);
 $('#rdLangBtn').onclick=()=>rdSetLang({he:'en',en:'both',both:'he'}[rdLang()]);
@@ -1936,6 +1979,12 @@ if(document.fonts) document.fonts.addEventListener('loadingdone',()=>kept.forEac
 // yt = the lesson that is open: id, the places it covers (refs), S = their segments in one row [{ref,i,len}], T = when each of them is said (seconds).
 // T comes from the lesson's own subtitles (the browser extension brings them) or, without them, from the length of the text; marks made by hand (📍) correct either
 let yt=null, ytP=null, ytApi=null, ytPinT=null, ytList=null, ytTick=0;
+// lessons on the Tanakh by Dr. Hagi Ben-Artzi (youtube.com/@perekyomibetanah), a trial with one chapter: book → chapter → [video, ...].
+// T = when each verse is read, g = the long talks between the verses. Made beforehand from the subtitles of the lesson, so nothing has to be opened on YouTube
+const YT_TAN={Genesis:{2:['F1eJhaqPdWU']}};
+const YT_TIMES={F1eJhaqPdWU:{T:[49.1,167.9,213,771,891.1,1506.5,1549.8,1854.5,1872.6,1906.6,1923.5,1946.7,1967.2,2007.4,2267.3,2272.5,2277.5,2319,2419.1,2435.8,2493.3,2600.5,2682.6,2735.9,2812.7],
+  g:[[0,49.1],[61.3,167.9],[231,771],[783.2,891.1],[912.9,1506.5],[1519.6,1549.8],[1569.3,1854.5],[2023.9,2267.3],[2334.7,2419.1],[2453.5,2493.3],[2510.6,2600.5],[2616.8,2682.6],[2700.9,2735.9],[2750.7,2812.7],[2826.9,2859]]}};
+const ytTan=(book,n)=>((YT_TAN[book]||{})[n]||[])[0]||null;
 const ytAll=()=>LS.get('yt',{});
 const ytExt=()=>+(document.documentElement.dataset.gcExt||0)>=2;
 const ytYoni=(book,n)=>{const s=YT_YONI[book], v=s&&s.substr((n-2)*11,11); return v&&v[0]!=='-'||v&&/[^-]/.test(v)?v:null};
@@ -1989,6 +2038,7 @@ async function ytPrepare(me){ // the text of the lesson, and the time of every s
   me.S=row(pages); me.g0=[];
   for(let i=0;i<60&&!(me.dur=ytP&&ytP.getDuration?ytP.getDuration():0);i++){await new Promise(ok=>setTimeout(ok,500)); if(yt!==me) return}
   const s=ytAll()[me.id]||{}, all=me.S; me.m=(s.m||[]).slice(); me.auto=s.a&&!s.q&&s.a.length===me.S.length?s.a:null;
+  const ready=YT_TIMES[me.id]; if(ready&&ready.T.length===me.S.length){me.auto=ready.T; me.g0=ready.g; ytTimes(); ytSay(''); return}
   if(s.q&&s.a&&s.a.length===s.q.length){ // timed before: q = its segments [ref,i,len], g = the stretches without text
     me.S=s.q.map(([ref,i,len])=>({ref,i,len})); me.auto=s.a; me.g0=s.g||[]; ytTimes(); ytSay(''); return}
   ytTimes(); if(me.auto&&!ytExt()){ytSay(''); return}
@@ -2000,7 +2050,8 @@ async function ytPrepare(me){ // the text of the lesson, and the time of every s
     const before=pages[0].prev&&bookOf(pages[0].prev).kind==='talmud'?await fetchText(pages[0].prev).then(textToPage).catch(()=>null):null, head=before?row([before]):[], Q=[...head,...all];
     const refs=[...new Set(Q.map(x=>x.ref))], ex={};
     await Promise.all(refs.map(async r=>{if(bookOf(r).kind!=='talmud') return; const l=await fetchLinks(r); (Array.isArray(l)?l:[]).filter(x=>/Steinsaltz/.test(x.index_title||'')).forEach(x=>(x.anchorRefExpanded||[x.anchorRef]).forEach(a=>{ex[a]=(ex[a]||'')+' '+[x.he||''].flat(Infinity).join(' ')}))}));
-    const A=ytAlign(lines,Q.map(x=>({t:stripHtml(x.h),x:stripHtml(ex[`${x.ref}:${x.i+1}`]||''),len:x.len})),me.dur,head.length); if(yt!==me) return;
+    const segs=Q.map(x=>({t:stripHtml(x.h),x:stripHtml(ex[`${x.ref}:${x.i+1}`]||''),len:x.len})); let A=ytAlign(lines,segs,me.dur,head.length); if(yt!==me) return;
+    if(A&&bookOf(me.refs[0]).kind==='tanakh') A=ytQuotes(lines,segs,A,me.dur);
     if(!A&&me.auto){ytSay(''); return}
     if(!A){ytSay('הכתוביות לא תואמות לדף הזה, ולכן הסנכרון משוער. אפשר לדייק עם 📍.'); return}
     let lo=Math.min(A.a,head.length); for(let k=lo;k<head.length;k++) if(A.T[k+1]-A.T[k]<2) lo=k+1;      // of the daf before, only what is really taught
@@ -2009,7 +2060,8 @@ async function ytPrepare(me){ // the text of the lesson, and the time of every s
   }catch(e){if(yt===me) ytSay(`לא הצלחתי לקרוא את הכתוביות (${e.message}). הסנכרון משוער, ואפשר לדייק עם 📍.`)}
 }
 function ytTimes(){ // the basic times, bent through the marks that were made by hand
-  const S=yt.S, d=yt.dur||1200; let base=yt.auto;
+  const S=yt.S; let base=yt.auto;
+  const last=Math.max(0,...(base||[]),...(yt.m||[]).map(m=>m[2])), d=Math.max(yt.dur||1200,last+20);   // never shorter than what is known: an advertisement may have given its own length
   if(!base){const a=Math.min(8,d*.02), all=S.reduce((n,x)=>n+x.len,0); let n=0; base=S.map(x=>{const t=a+(d-a-6)*n/all; n+=x.len; return t})}
   const pts=[]; (yt.m||[]).map(([r,i,t])=>[S.findIndex(x=>x.ref===r&&x.i===i),t]).filter(p=>p[0]>=0).sort((a,b)=>a[0]-b[0]).forEach(p=>{if(!pts.length||p[1]>pts.at(-1)[1]) pts.push(p)});
   const P=[[0,0],...pts.map(([k,t])=>[base[k],t]),[d,d]];
@@ -2020,6 +2072,9 @@ let ytHand=0; // when the reader last moved the text himself
 for(const n of ['wheel','touchmove','pointerdown','keydown']) $('#textPane').addEventListener(n,()=>{ytHand=Date.now()},{passive:true});
 function ytFollow(){ // twice a second: is the text where the lesson is? (checked every time, so a step that was missed is made up for)
   if(!yt) return; const say=t=>{const b=$('#ytSync'); if(b.textContent!==t) b.textContent=t};
+  // the real length of the lesson: at first the player may give that of an advertisement, or of the video before
+  const D=ytP&&ytP.getDuration?ytP.getDuration():0;
+  if(D&&yt.S.length&&Math.abs(D-(yt.dur||0))>2){if(yt.dNew!==D){yt.dNew=D; yt.dN=0} else if(++yt.dN>=4&&(D>(yt.dur||0)||!yt.auto)){yt.dur=D; ytTimes()}} else yt.dNew=0;
   if(!yt.on){say('🔗 לא מסונכרן'); return}
   const st=ytP&&ytP.getPlayerState?ytP.getPlayerState():null;
   if(!yt.T.length){say('🔗 מכין סנכרון…'); return}
@@ -2049,7 +2104,7 @@ function ytPicked(i){ // the learner chose a segment: a mark for the timing, or 
     yt.m=(yt.m||[]).filter(m=>!(m[0]===cur.ref&&m[1]===i)&&Math.abs(m[2]-ytPinT)>3); yt.m.push([cur.ref,i,Math.round(ytPinT*10)/10]);
     // a new mark wins over older ones that contradict it
     yt.m=yt.m.filter(m=>{const j=yt.S.findIndex(x=>x.ref===m[0]&&x.i===m[1]); return j===k||(j<k?m[2]<ytPinT:m[2]>ytPinT)});
-    ytPinT=null; yt.k=k; yt.wait=0; ytSaveMark({m:yt.m}); ytTimes(); ytPaint(); ytSay(''); toast('📍 הסנכרון תוקן'); return}
+    const at=Math.round(ytPinT); ytPinT=null; yt.k=k; yt.wait=0; yt.on=true; ytSaveMark({m:yt.m}); ytTimes(); ytPaint(); ytSay(`✓ הסנכרון תוקן ומופעל: ${bookOf(cur.ref).kind==='talmud'?'קטע':'פסוק'} ${numLabel(i)} נאמר ב־${Math.floor(at/60)}:${String(at%60).padStart(2,'0')}`); return}
   if(yt.on&&k!==yt.k&&ytP&&ytP.seekTo){yt.k=k; yt.wait=Date.now()+2500; ytP.seekTo(Math.max(0,yt.T[k]),true)}
 }
 function ytHold(f){if(yt) yt.own=true; try{f()}finally{if(yt) yt.own=false}}      // choosing a segment without moving the lesson
@@ -2058,8 +2113,8 @@ function ytNav(ref,o){ // another page was opened by the learner: the lesson doe
 function ytPaint(){
   if(!yt) return; $('#ytTitle').textContent=yt.refs?ytHeRef(yt.refs):yt.title; $('#ytTitle').title=yt.title;
   $('#ytSync').classList.toggle('on',yt.on); $('#ytPin').classList.toggle('on',ytPinT!==null);
-  const b=yt.refs&&bookOf(yt.refs[0]), next=d=>b&&b.kind==='talmud'?ytYoni(TRACTATES[b.idx][0],b.n+d):null, L=ytList&&ytList.findIndex(x=>x.id===yt.id);
-  const go=d=>{if(ytList&&L>=0){const x=ytList[L+d]; return x&&(on=>ytOpen(x.id,{title:x.t,on}))} const v=next(d); return v&&(on=>ytOpenYoni(TRACTATES[b.idx][0],b.n+d,on))};
+  const b=yt.refs&&bookOf(yt.refs[0]), next=d=>b&&b.kind==='talmud'?ytYoni(TRACTATES[b.idx][0],b.n+d):b&&b.kind==='tanakh'?ytTan(TANAKH[b.idx][0],b.n+d):null, L=ytList&&ytList.findIndex(x=>x.id===yt.id);
+  const go=d=>{if(ytList&&L>=0){const x=ytList[L+d]; return x&&(on=>ytOpen(x.id,{title:x.t,on}))} const v=next(d); return v&&(on=>b.kind==='tanakh'?ytOpenTan(TANAKH[b.idx][0],b.n+d,on):ytOpenYoni(TRACTATES[b.idx][0],b.n+d,on))};
   ytFollow(); yt.next=go(1);
   [['#ytPrev',-1],['#ytNext',1]].forEach(([q,d])=>{const f=go(d); $(q).disabled=!f; $(q).onclick=f?()=>f(yt&&yt.on):null});
 }
@@ -2068,10 +2123,12 @@ function ytEnded(){
   if(!yt||yt.over) return; const f=yt.next; if(!f){ytSay('השיעור נגמר.'); return}
   yt.over=true; toast('▶ השיעור הבא'); f(yt.on)}
 function ytOpenYoni(book,n,on){ytList=null; const v=ytYoni(book,n); if(v) ytOpen(v,{refs:[`${book} ${n}a`,`${book} ${n}b`],title:`${TRACTATES.find(t=>t[0]===book)[1]} דף ${gem(n)}, יוני גוטמן`,on}).then(()=>{if(yt&&yt.id===v&&yt.on&&cur&&!yt.refs.includes(cur.ref)&&!yt.S.some(x=>x.ref===cur.ref)) loadRef(`${book} ${n}a`,0,{yt:true})})}
+function ytOpenTan(book,n,on){ytList=null; const v=ytTan(book,n), ref=`${book} ${n}`; if(v) ytOpen(v,{refs:[ref],title:`${TANAKH.find(t=>t[0]===book)[1]} פרק ${gem(n)}, ד״ר חגי בן ארצי`,on}).then(()=>{if(yt&&yt.id===v&&yt.on&&cur&&cur.ref!==ref) loadRef(ref,0,{yt:true})})}
+function ytTanHere(){const b=cur&&bookOf(cur.ref); return b&&b.kind==='tanakh'&&ytTan(TANAKH[b.idx][0],b.n)?[TANAKH[b.idx][0],b.n]:null}
 function ytHere(){const b=cur&&bookOf(cur.ref); return b&&b.kind==='talmud'&&ytYoni(TRACTATES[b.idx][0],b.n)?[TRACTATES[b.idx][0],b.n]:null}
 $('#ytBtn').onclick=()=>{
   if(document.documentElement.classList.contains('ytopen')){ytClose(); return}
-  const h=ytHere(); if(h) ytOpenYoni(...h); else{ytShow(true); ytPick()}};
+  const h=ytHere(), t=ytTanHere(); if(h) ytOpenYoni(...h); else if(t) ytOpenTan(...t); else{ytShow(true); ytPick()}};
 $('#ytX').onclick=ytClose;
 // the look of the video alone, whatever the page looks like: turned over (for videos that show a white page), or only dimmer
 const VID=[['','רגיל'],['dark','כהה'],['dim','מעומעם']];
@@ -2096,14 +2153,21 @@ $('#ytFit').onclick=()=>{const k=(FIT.findIndex(x=>x[0]===(settings.vidFit||''))
 fitPaint();
 $('#ytSync').onclick=()=>{if(!yt) return; yt.on=!yt.on; if(yt.on) yt.k=-1; ytPaint()};
 $('#ytPin').onclick=()=>{if(!yt||!ytP||!yt.S.length) return; ytPinT=ytPinT===null?ytP.getCurrentTime():null; ytPaint(); ytSay(ytPinT===null?'':'📍 לחץ עכשיו על הקטע שהרב אומר ברגע הזה')};
+$('#ytReset').onclick=async()=>{ // the marks and the saved times of this lesson are thrown away, and it is timed again from the start
+  const me=yt; if(!me||!ytP||!me.refs) return; const a=ytAll(); if(a[me.id]){for(const k of ['m','a','g','q']) delete a[me.id][k]; LS.set('yt',a)}
+  ytPinT=null; Object.assign(me,{m:[],auto:null,g0:[],g:[],S:[],T:[],k:-1,wait:0,on:true}); ytPaint(); ytSay('↺ מסנכרן מחדש...');
+  try{await ytPrepare(me); if(yt===me&&!$('#ytMsg').textContent) ytSay('✓ הסנכרון אופס')}catch(e){if(yt===me) ytFail(e.message)}};
 $('#ytMore').onclick=()=>{const p=$('#ytPick'); if(p.style.display==='none') ytPick(); else p.style.display='none'};
 // choosing: the ready list, a search, or a link to a video or a playlist
 function ytPick(){
   const p=$('#ytPick'), h=ytHere(), b=cur&&bookOf(cur.ref); p.style.display='';
-  p.innerHTML=`<h6>יוני גוטמן · הדף היומי ב־20 דקות</h6><div class="ytrow">${h&&!(yt&&yt.refs&&yt.refs.includes(cur.ref))?`<button id="ytHereB" class="pickbtn"><b>▶ השיעור על ${esc(ytHeRef([cur.ref]))}</b></button>`:''}
+  const tans=Object.entries(YT_TAN).flatMap(([k,c])=>Object.keys(c).map(n=>[k,+n]));
+  p.innerHTML=`<h6>תנ״ך · ד״ר חגי בן ארצי (ניסיון)</h6><div class="ytrow">${tans.map(([k,n],i)=>`<button class="pickbtn" data-tan="${i}">▶ ${esc(ytHeRef([`${k} ${n}`]))}</button>`).join('')}</div>
+    <h6>יוני גוטמן · הדף היומי ב־20 דקות</h6><div class="ytrow">${h&&!(yt&&yt.refs&&yt.refs.includes(cur.ref))?`<button id="ytHereB" class="pickbtn"><b>▶ השיעור על ${esc(ytHeRef([cur.ref]))}</b></button>`:''}
       <select id="ytBook">${Object.keys(YT_YONI).map(k=>`<option value="${k}">${TRACTATES.find(t=>t[0]===k)[1]}</option>`).join('')}</select><select id="ytDaf"></select><button id="ytGoY" class="pickbtn">▶ נגן</button></div>
     <h6>חיפוש ביוטיוב, או קישור לסרטון או לפלייליסט</h6><form class="ytrow" id="ytForm"><input id="ytQ" type="search" name="lesson" autocomplete="off" placeholder="מה לחפש, או הדבקת קישור"><button class="pickbtn">🔎</button></form>
     ${ytExt()?'':'<div class="ytnote">בלי התוסף לדפדפן, החיפוש נפתח ביוטיוב: מעתיקים משם את הקישור (שיתוף ← העתקה) ומדביקים כאן.</div>'}<div id="ytRes"></div>`;
+  p.querySelectorAll('[data-tan]').forEach(b=>b.onclick=()=>ytOpenTan(...tans[+b.dataset.tan]));
   if(h&&$('#ytHereB')) $('#ytHereB').onclick=()=>ytOpenYoni(...h);
   const fill=n=>{const k=$('#ytBook').value; $('#ytDaf').innerHTML=Array.from({length:YT_YONI[k].length/11},(_,i)=>i+2).filter(n=>ytYoni(k,n)).map(n=>`<option value="${n}">דף ${gem(n)}</option>`).join(''); if(n) $('#ytDaf').value=n};
   if(b&&b.kind==='talmud'&&YT_YONI[TRACTATES[b.idx][0]]) $('#ytBook').value=TRACTATES[b.idx][0]; fill(h&&h[1]); $('#ytBook').onchange=()=>fill();
@@ -2190,6 +2254,26 @@ function ytAlign(lines,segs,dur,lead){ lead=lead||0;
   for(let k=1;k<n;k++) if(T[k]<T[k-1]) T[k]=T[k-1];
   const R=t=>Math.round(t*10)/10;
   return {T:T.map(R),g:g.filter(x=>x[1]-x[0]>=20).map(x=>[R(x[0]),R(x[1])]),a:a0,z:z0}}
+
+// Tanakh lessons talk far beyond the text, so a verse begins only where its opening words are really read out, and until then the text waits at the verse before.
+// lines [[sec,text]], segs [{t}], A = what ytAlign gave. Changes A.T, and A.g becomes the long stretches between the reading of one verse and the next
+function ytQuotes(lines,segs,A,dur){
+  const FIN={ך:'כ',ם:'מ',ן:'נ',ף:'פ',ץ:'צ'}, tok=s=>(noNikud(s).replace(/־/g,' ').replace(/\{.\}/g,'').replace(/יהוה/g,'אדני').replace(/[״"'׳]/g,'').match(/[א-ת]+/g)||[]).map(w=>w.replace(/[ךםןףץ]/g,c=>FIN[c]).replace(/(?!^)[וי]/g,''));
+  const W=[]; lines.forEach(([t,x],i)=>{const w=tok(x), e=i+1<lines.length?lines[i+1][0]:dur||t+7; w.forEach((v,j)=>W.push({w:v,t:t+(e-t)*j/w.length}))});
+  const near=(a,b)=>{if(a===b) return true; if(a.length<3||b.length<3||Math.abs(a.length-b.length)>1) return false; // one letter that was misheard
+    let i=0; while(i<a.length&&a[i]===b[i]) i++; let j=0; while(j<Math.min(a.length,b.length)-i&&a[a.length-1-j]===b[b.length-1-j]) j++; return Math.max(a.length,b.length)-i-j<=1};
+  const V=segs.map(s=>tok(s.t).slice(0,9)), n=V.length, df={}; V.forEach(v=>new Set(v).forEach(w=>df[w]=(df[w]||0)+1)); const val=w=>(w.length>1?1:.5)/Math.sqrt(df[w]||1);
+  // how much of the opening of verse k is said, in order, from word p on (0-1)
+  const said=(k,p)=>{const v=V[k]; let q=p,sum=0,all=0,first=-1,last=p; v.forEach((w,i)=>{const x=val(w); all+=x; for(let j=q;j<Math.min(W.length,q+4);j++) if(near(W[j].w,w)){sum+=x; q=j+1; last=j; if(first<0) first=i; return}}); return {s:first>1||first<0?0:sum/all,last}};
+  const T=A.T.slice(), reads=T.map(()=>null);
+  for(let k=A.a;k<=A.z;k++){
+    const from=Math.max(k>A.a?T[k-1]:0,A.T[k]-25), to=k<n-1&&k<A.z?A.T[k+1]+10:dur||1e9;
+    for(let p=0;p<W.length;p++){if(W[p].t<from) continue; if(W[p].t>=to) break; if(!near(W[p].w,V[k][0])&&!(V[k][1]&&near(W[p].w,V[k][1]))) continue;
+      const r=said(k,p); if(r.s>=.55){T[k]=W[p].t; reads[k]=W[r.last].t; break}}}
+  for(let k=1;k<n;k++) if(T[k]<T[k-1]) T[k]=T[k-1];
+  const R=t=>Math.round(t*10)/10, g=[], end=dur||W.at(-1).t; if(T[A.a]>20) g.push([0,R(T[A.a])]);
+  for(let k=A.a;k<=A.z;k++){const a=(reads[k]||T[k])+Math.min(20,4+segs[k].t.length/14), z=k<A.z?T[k+1]:end; if(z-a>=30) g.push([R(a),R(z)])}
+  return {...A,T:T.map(R),g,read:reads.map(x=>x!==null)}}
 
 // ---------- keyboard shortcuts ----------
 // matched by the physical key (e.code), so they work the same in a Hebrew or an English layout
