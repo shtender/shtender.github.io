@@ -381,7 +381,7 @@ html.focus #sidBar{display:none}
 </div>
 
 <div id="modal"><div class="box">
-  <h3 style="margin:0">הגדרות <span style="font-size:12px;color:#999;font-weight:400">חברותא תנ״ך וגמרא · גרסה 1.3.10</span></h3>
+  <h3 style="margin:0">הגדרות <span style="font-size:12px;color:#999;font-weight:400">חברותא תנ״ך וגמרא · גרסה 1.3.11</span></h3>
   <fieldset id="fontBox" style="border:1px solid var(--line);border-radius:10px;margin:10px 0 0;padding:6px 12px 10px">
     <legend style="font-weight:600;font-size:14px;padding:0 4px">🔤 גופן וגודל (נשמר מיד)</legend>
     <label>גופן הגמרא והפסוקים <select id="setTf"></select></label>
@@ -1008,7 +1008,7 @@ function showBar(rect){
 }
 function hideBar(){bar.style.display='none'}
 $('#textPane').addEventListener('mouseup',e=>{
-  if(bar.contains(e.target)||e.button===2) return;   // the right button looks things up in Google
+  if(pressShut||bar.contains(e.target)||e.button===2) return;   // the right button looks things up in Google
   setTimeout(()=>{
     const s=readSelection();
     if(s){pendingSel=s; showBar(getSelection().getRangeAt(0).getBoundingClientRect()); return}
@@ -1522,6 +1522,12 @@ $('#menuBtn').onclick=e=>{e.stopPropagation();toggleDrop('#menu')};
 $('#bmBtn').onclick=e=>{e.stopPropagation();renderBookmarks();toggleDrop('#bmPanel')};
 document.addEventListener('click',e=>{if(!e.target.closest('.drop')&&!e.target.closest('#menuBtn,#bmBtn,#parBtn,#smLookBtn'))closeDrops()});
 $('#settingsBtn').addEventListener('click',closeDrops);
+// a press anywhere outside an open window or menu closes it, and does nothing else (the segment under a menu is not chosen, so the lesson does not jump)
+let pressShut=false, pressOn=null;
+document.addEventListener('pointerdown',e=>{pressOn=e.target; pressShut=!!document.querySelector('.drop.open')&&!e.target.closest('.drop')},true);
+addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement&&document.activeElement.tagName==='IFRAME') closeDrops()},0));      // a press on the video is not seen by the page
+$('#modal').onclick=e=>{if(e.target.id==='modal'&&pressOn===e.target) $('#saveSet').click()};                                          // what was changed is kept
+$('#dlModal').onclick=e=>{if(e.target.id==='dlModal'&&pressOn===e.target) $('#dlClose').click()};
 
 // ---------- study history: one entry per daf/chapter, with the last segment that was studied ----------
 // Every device writes only its own list (synced under its own name), and the panel shows them merged;
@@ -2347,6 +2353,7 @@ $('#keysClose').onclick=()=>showKeys(false);
 $('#keysModal').onclick=e=>{if(e.target.id==='keysModal') showKeys(false)};
 addEventListener('keydown',e=>{
   if($('#keysModal').style.display==='flex'){if(e.key==='Escape'||e.code==='KeyE'){e.preventDefault();showKeys(false)} return}
+  if(e.key==='Escape'&&!e.isComposing){const m=$('#modal').style.display==='flex'?'#saveSet':$('#dlModal').style.display==='flex'?'#dlClose':''; if(m){e.preventDefault(); $(m).click(); return}}
   if($('#modal').style.display==='flex'||$('#dlModal').style.display==='flex'||e.isComposing) return;
   // up / down change the speed only while something is running; otherwise they scroll the page as always
   const upDown=/^Arrow(Up|Down)$/.test(e.code)&&!e.ctrlKey, speed=upDown&&(asOn||rd);
