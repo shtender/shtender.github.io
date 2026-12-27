@@ -164,8 +164,13 @@ html.dark .st-q{color:#ff8f80}html.dark .st-a{color:#7fdc9a}html.dark .st-src{co
 #legend{display:none;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:3px 12px;font-size:13px;background:var(--paper);border-bottom:1px solid var(--line)}
 #legend .lg-note{color:var(--muted);font-size:12px;margin-right:auto}
 .pickbtn{border:1px solid var(--line);background:var(--paper);color:var(--accent);border-radius:8px;padding:5px 10px;font-size:13px}
-.pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 10px;font-size:14px}
-.pick-grid label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.pick-grid{font-size:14px;user-select:none;-webkit-user-select:none}
+.pick-row{display:flex;gap:4px;align-items:center;border-bottom:1px solid var(--line);padding:2px 0}
+.pick-row label{display:flex;gap:6px;align-items:center;cursor:pointer;flex:1;min-width:0}
+.pick-row .grip{cursor:grab;touch-action:none;padding:4px 8px;color:var(--muted);font-size:16px;line-height:1}
+.pick-row button{border:1px solid var(--line);background:var(--paper);color:var(--accent);border-radius:6px;min-width:30px;height:28px;padding:0 6px;font-size:13px}
+.pick-row button:disabled{opacity:.3}
+.pick-row.drag{background:var(--line);opacity:.8}.pick-row.drag .grip{cursor:grabbing}
 #keysModal,#dlModal{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;z-index:100}
 #keysModal .box,#dlModal .box{background:var(--card);color:var(--ink);border-radius:12px;padding:20px;width:min(460px,92vw);line-height:1.6;max-height:92vh;overflow:auto}
 #keysModal .foot,#dlModal .foot{margin-top:14px;display:flex;gap:8px}
@@ -413,7 +418,7 @@ html.focus #sidBar{display:none}
 </div>
 
 <div id="modal"><div class="box">
-  <h3 style="margin:0">הגדרות <span style="font-size:12px;color:#999;font-weight:400">שטנדר · גרסה 1.3.16</span></h3>
+  <h3 style="margin:0">הגדרות <span style="font-size:12px;color:#999;font-weight:400">שטנדר · גרסה 1.3.17</span></h3>
   <fieldset id="fontBox" style="border:1px solid var(--line);border-radius:10px;margin:10px 0 0;padding:6px 12px 10px">
     <legend style="font-weight:600;font-size:14px;padding:0 4px">🔤 גופן וגודל (נשמר מיד)</legend>
     <label>גופן הגמרא והפסוקים <select id="setTf"></select></label>
@@ -881,8 +886,16 @@ function segCommentariesAll(i){
     he:Array.isArray(l.he)?l.he.flat(Infinity).join(' '):l.he}));
 }
 function orderNames(names){
-  return [...new Set(names)].sort((a,b)=>{const ia=PRIORITY.indexOf(a),ib=PRIORITY.indexOf(b);
+  const own=cur&&commSel().order, P=Array.isArray(own)?own:PRIORITY;      // the learner's own order, if there is one
+  return [...new Set(names)].sort((a,b)=>{const ia=P.indexOf(a),ib=P.indexOf(b);
     return (ia<0?999:ia)-(ib<0?999:ib)||a.localeCompare(b,'he')});
+}
+
+// was, now: the names on this page before and after n was moved. Only n moves, also among commentators that are not on this page
+function saveCommOrder(was,now,n){
+  const s=commSel(), full=[...new Set([...(Array.isArray(s.order)?s.order:PRIORITY),...was])].filter(x=>x!==n), i=now.indexOf(n);
+  full.splice(i<was.indexOf(n)?full.indexOf(now[i+1]):full.indexOf(now[i-1])+1,0,n);
+  s.order=full; LS.set('settings',settings);
 }
 
 // ---------- text rendering & highlights ----------
@@ -1074,20 +1087,21 @@ function openHighlight(id){
 }
 
 // ---------- commentaries ----------
-let pickerOpen=false;
+let pickerOpen=false, pickDrag=false;
 const MAIN_COMM={talmud:['רש"י','תוספות','ביאור שטיינזלץ','שטיינזלץ'],tanakh:['רש"י','רמב"ן','אבן עזרא','ספורנו','מצודת דוד','מצודת ציון','ביאור שטיינזלץ','שטיינזלץ'],other:['רש"י','ביאור שטיינזלץ']};
 function mainComm(){return MAIN_COMM[(cur&&cur.kind)||'talmud']||MAIN_COMM.other}
 function commPicker(){
   const names=allCommNames(), s=commSel();
   const state=Array.isArray(s.only)?` (מוצגים רק ${s.only.length})`:s.hidden.length?` (${s.hidden.length} מוסתרים)`:'';
   let h=`<div class="cm-head" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-    <button id="pickBtn" class="pickbtn">⚙ בחר אילו מפרשים להציג${state}</button></div>`;
+    <button id="pickBtn" class="pickbtn">⚙ בחירת מפרשים והסדר שלהם${state}</button></div>`;
   if(!pickerOpen) return h;
   const mainLbl=mainComm().filter(n=>n!=='שטיינזלץ').map(n=>n.replace(/"/g,'״')).join(', ');
   h+=`<div class="card picker"><div class="tools" style="margin:0 0 8px">
-      <button data-preset="main">רק ${esc(mainLbl)}</button><button data-preset="all">הצג הכל</button><button data-preset="none">הסתר הכל</button></div>
-    <div class="pick-grid">${names.map(n=>`<label><input type="checkbox" data-c="${esc(n)}" ${commShown(n)?'checked':''}> ${esc(n)}</label>`).join('')}</div>
-    <div style="font-size:12px;color:var(--muted);margin-top:6px">הבחירה נשמרת לכל ה${cur&&cur.kind==='tanakh'?'פרקים בתנ״ך':'דפים בגמרא'} (לגמרא ולתנ״ך יש בחירה נפרדת).
+      <button data-preset="main">רק ${esc(mainLbl)}</button><button data-preset="all">הצג הכל</button><button data-preset="none">הסתר הכל</button>${s.order?'<button data-ord="reset">↺ סדר רגיל</button>':''}</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:6px">לשינוי הסדר: גרור את ⠿ או לחץ על החצים. ⤒ מעביר לראש הרשימה.</div>
+    <div class="pick-grid">${names.map((n,i)=>`<div class="pick-row" data-n="${esc(n)}"><span class="grip" title="גרור לשינוי הסדר">⠿</span><label><input type="checkbox" data-c="${esc(n)}" ${commShown(n)?'checked':''}> ${esc(n)}</label><button data-mv="top" title="לראש הרשימה" ${i?'':'disabled'}>⤒</button><button data-mv="up" title="למעלה" ${i?'':'disabled'}>▲</button><button data-mv="down" title="למטה" ${i<names.length-1?'':'disabled'}>▼</button></div>`).join('')}</div>
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">הבחירה והסדר נשמרים במכשיר הזה לכל ה${cur&&cur.kind==='tanakh'?'פרקים בתנ״ך':'דפים בגמרא'} (לגמרא ולתנ״ך יש בחירה וסדר נפרדים).
     ${Array.isArray(s.only)?'מפרש שמופיע רק בדף אחר לא יוצג מעצמו — רק מה שסימנת.':'מפרש חדש שמופיע בדף אחר יוצג, אלא אם תסתיר אותו.'}</div></div>`;
   return h;
 }
@@ -1099,6 +1113,23 @@ function bindPicker(p){
     if(Array.isArray(s.only)){s.only=s.only.filter(x=>x!==n); if(i.checked) s.only.push(n);}
     else {s.hidden=s.hidden.filter(x=>x!==n); if(!i.checked) s.hidden.push(n);}
     apply()});
+  const rows=()=>[...p.querySelectorAll('.pick-row')], names=()=>rows().map(x=>x.dataset.n);
+  const ordered=(was,now,n)=>{const y=p.scrollTop; if(n) saveCommOrder(was,now,n); renderComm(); p.scrollTop=y};
+  p.querySelectorAll('[data-mv]').forEach(x=>x.onclick=()=>{
+    const was=names(), l=[...was], i=was.indexOf(x.closest('.pick-row').dataset.n), [n]=l.splice(i,1);
+    l.splice(x.dataset.mv==='top'?0:x.dataset.mv==='up'?Math.max(0,i-1):i+1,0,n); ordered(was,l,n)});
+  const rs=p.querySelector('[data-ord]'); if(rs) rs.onclick=()=>{delete commSel().order;LS.set('settings',settings);ordered()};
+  p.querySelectorAll('.grip').forEach(g=>g.onpointerdown=e=>{
+    if(e.button) return; e.preventDefault();
+    const row=g.closest('.pick-row'), was=names(), sel=commSel(); let y=e.clientY, raf=0; pickDrag=true; row.classList.add('drag');
+    const place=()=>{const o=rows().filter(x=>x!==row).find(x=>{const r=x.getBoundingClientRect();return y<r.top+r.height/2});
+      if(o){if(row.nextElementSibling!==o) o.before(row)} else if(row.nextElementSibling) row.parentElement.append(row)};
+    const edge=()=>{const r=p.getBoundingClientRect(), d=y<r.top+36?-8:y>r.bottom-36?8:0; if(d){p.scrollTop+=d;place()} raf=requestAnimationFrame(edge)};
+    const move=ev=>{if(ev.pointerId!==e.pointerId) return; y=ev.clientY;place()};
+    const end=ev=>{if(ev.pointerId!==e.pointerId) return; cancelAnimationFrame(raf); pickDrag=false;
+      removeEventListener('pointermove',move);removeEventListener('pointerup',end);removeEventListener('pointercancel',end);
+      const l=names(); if(ev.type==='pointerup'&&sel===commSel()&&l.join('|')!==was.join('|')) ordered(was,l,row.dataset.n); else ordered()};
+    addEventListener('pointermove',move);addEventListener('pointerup',end);addEventListener('pointercancel',end); raf=requestAnimationFrame(edge)});
   p.querySelectorAll('[data-preset]').forEach(x=>x.onclick=()=>{
     const s=commSel();
     if(x.dataset.preset==='all'){s.only=null;s.hidden=[]}
@@ -1107,6 +1138,7 @@ function bindPicker(p){
     apply()});
 }
 function renderComm(){
+  if(pickDrag) return;                                     // a commentator is being dragged: drawn again when it is dropped
   const p=$('#commPage');
   if(!cur){p.innerHTML='';return}
   if(cur.linksLoading){p.innerHTML='<div class="empty">טוען מפרשים מספריא...</div>';return}
