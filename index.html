@@ -251,12 +251,13 @@ html[data-vid=dark] #ytFrame{filter:invert(.9) hue-rotate(180deg);background:#ff
 #ytBar #ytPin.wait{background:#e08a00;color:#fff;animation:pinw 1s ease-in-out infinite alternate}@keyframes pinw{to{box-shadow:0 0 0 5px rgba(224,138,0,.45)}}#ytBar #ytPin.set{background:#1f7a48;color:#fff}
 ::highlight(ytnow){background-color:rgba(255,176,32,.36)}
 html.pinwait #textPane .seg{cursor:crosshair;outline:1px dashed #e08a00;outline-offset:-2px}.seg.pinned .num::after{content:'📌';display:block;font-size:14px}
+#ytRate,#ytRate2{font:inherit;direction:ltr;padding:2px 4px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer;flex:none}#ytRate{appearance:none;-webkit-appearance:none;font-size:13px;padding:3px 6px;border-radius:8px;background:var(--card);text-align:center}#ytRate.on{background:var(--accent);color:var(--paper)}#ytRate option{background:var(--bg);color:var(--ink)}
 #ytPick{padding:4px 10px 10px;font-size:14px}#ytPick h6{margin:8px 0 4px;font-size:13px;color:var(--muted)}.ytrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .ytrow select,.ytrow input{font:inherit;padding:5px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.ytrow input{flex:1;min-width:120px}.ytnote{font-size:12px;color:var(--muted);margin-top:4px}
 #ytRes{max-height:38vh;overflow:auto;margin-top:6px}#ytRes button{display:flex;gap:8px;width:100%;text-align:right;align-items:center;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font-family:inherit;font-size:13.5px;padding:5px;cursor:pointer}#ytRes button:hover,#ytRes button.on{background:var(--segsel)}#ytRes img{width:80px;height:45px;object-fit:cover;border-radius:4px;flex:none}#ytRes small{display:block;color:var(--muted)}
 @media (max-height:520px) and (orientation:landscape){#ytFrame{max-height:31vh;min-height:90px}#ytBar{padding:1px 6px}#ytBar button{padding:1px 7px}}
 /* on a phone the text needs the room: no colour key, one short bar, and a note that goes away */
-@media (max-width:900px) and (orientation:portrait),(max-height:520px) and (orientation:landscape){html.ytopen #legend,#ytDark,#ytFit{display:none!important}#ytBar{flex-wrap:nowrap;gap:3px;font-size:13px}#ytTitle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ytSync{white-space:nowrap}
+@media (max-width:900px) and (orientation:portrait),(max-height:520px) and (orientation:landscape){html.ytopen #legend,#ytDark,#ytFit{display:none!important}#ytBar{flex-wrap:nowrap;gap:3px;font-size:13px}#ytTitle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:0 99 auto}#ytBar #ytSync{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}#ytBar>button{flex:none}#ytRate{padding:3px 2px}html:not(.focus) #ytFull{display:none}
   #ytMsg.old{display:none!important}}
 @media (max-width:900px) and (orientation:portrait){#ytFrame{max-height:22vh}}
 html.focus .cm-head,html.focus #commPage .picker,html.focus #moreComm{display:none!important}
@@ -350,6 +351,7 @@ html.focus #sidBar{display:none}
     <div class="mrow" id="modeRow"></div>
     <div class="mrow">הסרטון: <span id="vidRow"></span></div>
     <div class="mrow">גודל הסרטון: <span id="fitRow"></span></div>
+    <div class="mrow">מהירות הסרטון: <select id="ytRate2" title="נשמרת לכל השיעורים"></select></div>
     <div class="mrow">גודל אות <button id="fsMinus">א−</button><button id="fsPlus">א+</button> <b id="fsVal" style="font-weight:400"></b></div>
     <div class="mrow fsScope"></div>
     <h6>🌗 ערכת צבעים — ליום</h6><div class="thgrid" id="thDay"></div>
@@ -376,7 +378,7 @@ html.focus #sidBar{display:none}
     <div id="ytBox">
         <div id="ytDrag" title="גרירה: גודל השיעור. לחיצה כפולה: הגודל הרגיל"></div>
         <div id="ytBar"><button id="ytPrev" title="השיעור הקודם">▶</button><b id="ytTitle"></b><button id="ytNext" title="השיעור הבא">◀</button><span style="flex:1"></span>
-          <button id="ytSync" title="מסונכרן: הטקסט הולך עם השיעור, ולחיצה על קטע מקפיצה את השיעור אליו">🔗 מסונכרן</button><button id="ytDark" title="מצב כהה לסרטון בלבד (לא משנה את האתר)">🌙</button><button id="ytFit" title="מילוי החלון: רגיל, מתוח, או מוגדל וחתוך">↔</button><button id="ytPin" title="תיקון הסנכרון: לחץ כאן, ואז על הקטע שנאמר ברגע הזה">📍</button><button id="ytReset" title="איפוס הסנכרון: מוחק את התיקונים שסומנו ב-📍 בשיעור הזה, ומסנכרן מחדש">↺</button><button id="ytFull" title="מסך מלא: הטקסט והשיעור יחד, ובחזרה (מקש כ)">⛶</button><button id="ytMore" title="בחירת שיעור, חיפוש או קישור">☰</button><button id="ytX" title="סגירת השיעור">×</button></div>
+          <button id="ytSync" title="מסונכרן: הטקסט הולך עם השיעור, ולחיצה על קטע מקפיצה את השיעור אליו">🔗 מסונכרן</button><button id="ytDark" title="מצב כהה לסרטון בלבד (לא משנה את האתר)">🌙</button><button id="ytFit" title="מילוי החלון: רגיל, מתוח, או מוגדל וחתוך">↔</button><select id="ytRate" title="מהירות הסרטון. נשמרת לכל השיעורים"></select><button id="ytPin" title="תיקון הסנכרון: לחץ כאן, ואז על הקטע שנאמר ברגע הזה">📍</button><button id="ytReset" title="איפוס הסנכרון: מוחק את התיקונים שסומנו ב-📍 בשיעור הזה, ומסנכרן מחדש">↺</button><button id="ytFull" title="מסך מלא: הטקסט והשיעור יחד, ובחזרה (מקש כ)">⛶</button><button id="ytMore" title="בחירת שיעור, חיפוש או קישור">☰</button><button id="ytX" title="סגירת השיעור">×</button></div>
         <div id="ytSayAt"><div id="ytMsg" style="display:none"></div></div><div id="ytFrame" style="display:none"></div><div id="ytPick" style="display:none"></div>
       </div>
   </div>
@@ -419,7 +421,7 @@ html.focus #sidBar{display:none}
 </div>
 
 <div id="modal"><div class="box">
-  <h3 style="margin:0">הגדרות <span style="font-size:12px;color:#999;font-weight:400">שטנדר · גרסה 1.3.18</span></h3>
+  <h3 style="margin:0">הגדרות <span style="font-size:12px;color:#999;font-weight:400">שטנדר · גרסה 1.3.19</span></h3>
   <fieldset id="fontBox" style="border:1px solid var(--line);border-radius:10px;margin:10px 0 0;padding:6px 12px 10px">
     <legend style="font-weight:600;font-size:14px;padding:0 4px">🔤 גופן וגודל (נשמר מיד)</legend>
     <label>גופן הגמרא והפסוקים <select id="setTf"></select></label>
@@ -2131,7 +2133,7 @@ async function ytOpen(id,o){ // o: refs, title, play
     else{ytP=null; $('#ytFrame').innerHTML='<div id="ytHole"></div>';
       ytP=new Y.Player('ytHole',{width:'100%',height:'100%',videoId:id,playerVars:{autoplay:1,playsinline:1,rel:0,fs:0,hl:'iw'},
         events:{onError:e=>yt&&ytFail(e.data===101||e.data===150||e.data===153?'הסרטון הזה לא מאפשר ניגון מחוץ ליוטיוב.':'הסרטון לא נטען.'),onReady:e=>e.target.playVideo(),
-          onStateChange:e=>{if(e.data===1){rdStop();asSet(false);dwellClear()} if(e.data===0) ytEnded(); if(e.data===5||e.data===1||e.data===3) ytGotList()}}})}
+          onStateChange:e=>{if(e.data===1){rdStop();asSet(false);dwellClear();rateKeep()} if(e.data===0) ytEnded(); if(e.data===5||e.data===1||e.data===3) ytGotList()}}})}
     ytTick=setInterval(ytFollow,500);
     if(!me.title) me.title=await ytTitle(id);
     const saved=ytAll()[id]||{}; me.refs=o.refs||saved.r||ytGuess(me.title)||(cur?[cur.ref]:null); if(yt!==me||!me.refs) return;
@@ -2199,8 +2201,16 @@ function ytNow(el,ph,q){
   const r=document.createRange(); r.setStart(...put(a.index)); r.setEnd(...put(Math.max(b.index+b[0].length,a.index+a[0].length),true)); CSS.highlights.set('ytnow',new Highlight(r)); yt.now={el,ph,q,r}; return r}
 let ytHand=0; // when the reader last moved the text himself
 for(const n of ['wheel','touchmove','pointerdown','keydown']) $('#textPane').addEventListener(n,()=>{ytHand=Date.now()},{passive:true});
+// the speed of the video, one for all the lessons. The player goes back to 1 by itself (a new lesson, an advertisement), so it is checked again and again.
+// As long as none was chosen here, the player's own menu decides
+const RATES=[.5,.75,1,1.1,1.25,1.5,1.75,2];
+function rateKeep(){const r=settings.vidRate; if(!r||!ytP||!ytP.getPlaybackRate||!ytP.getPlayerState||ytP.getPlayerState()!==1||ytAd()) return; if(Math.abs(ytP.getPlaybackRate()-r)>.01) ytP.setPlaybackRate(r)}
+function ratePaint(){for(const id of ['#ytRate','#ytRate2']){const s=$(id); s.value=String(settings.vidRate||1); s.classList.toggle('on',(settings.vidRate||1)!==1)}}
+for(const id of ['#ytRate','#ytRate2']){const s=$(id); s.innerHTML=RATES.map(x=>`<option value="${x}">${x}×</option>`).join('');
+  s.onclick=e=>e.stopPropagation(); s.onchange=()=>{settings.vidRate=+s.value; LS.set('settings',settings); ratePaint(); rateKeep(); s.blur(); toast(`מהירות הסרטון: ${s.value}×, לכל השיעורים`,1500)}}
+ratePaint();
 function ytFollow(){ // twice a second: is the text where the lesson is? (checked every time, so a step that was missed is made up for)
-  if(!yt) return; ytPins(); const say=t=>{const b=$('#ytSync'); if(b.textContent!==t) b.textContent=t};
+  if(!yt) return; rateKeep(); ytPins(); const say=t=>{const b=$('#ytSync'); if(b.textContent!==t) b.textContent=t};
   // the real length of the lesson: at first the player may give that of an advertisement, or of the video before
   const D=ytP&&ytP.getDuration?ytP.getDuration():0;
   if(D&&yt.S.length&&Math.abs(D-(yt.dur||0))>2){if(yt.dNew!==D){yt.dNew=D; yt.dN=0} else if(++yt.dN>=4&&(D>(yt.dur||0)||!yt.auto)){yt.dur=D; ytTimes()}} else yt.dNew=0;
