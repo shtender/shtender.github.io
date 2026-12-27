@@ -249,6 +249,7 @@ html[data-vid=dark] #ytFrame{filter:invert(.9) hue-rotate(180deg);background:#ff
 #ytFrame{contain:paint;z-index:0}#ytBar,#ytMsg,#ytPick{position:relative;z-index:1}#ytDrag{z-index:1}
 #ytSayAt{flex:none;height:0;position:relative;z-index:2}#ytSayAt:has(+#ytFrame[style*="none"]){height:auto}#ytMsg{position:absolute!important;top:0;left:0;right:0;padding:5px 10px;font-size:14px;color:#fff;background:rgba(0,0,0,.8);pointer-events:none}#ytSayAt:has(+#ytFrame[style*="none"]) #ytMsg{position:relative!important}#ytMsg a{color:#ffd27a;pointer-events:auto}#ytMsg.old{display:none!important}
 #ytBar #ytPin.wait{background:#e08a00;color:#fff;animation:pinw 1s ease-in-out infinite alternate}@keyframes pinw{to{box-shadow:0 0 0 5px rgba(224,138,0,.45)}}#ytBar #ytPin.set{background:#1f7a48;color:#fff}
+::highlight(ytnow){background-color:rgba(255,176,32,.36)}
 html.pinwait #textPane .seg{cursor:crosshair;outline:1px dashed #e08a00;outline-offset:-2px}.seg.pinned .num::after{content:'📌';display:block;font-size:14px}
 #ytPick{padding:4px 10px 10px;font-size:14px}#ytPick h6{margin:8px 0 4px;font-size:13px;color:var(--muted)}.ytrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .ytrow select,.ytrow input{font:inherit;padding:5px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.ytrow input{flex:1;min-width:120px}.ytnote{font-size:12px;color:var(--muted);margin-top:4px}
@@ -418,7 +419,7 @@ html.focus #sidBar{display:none}
 </div>
 
 <div id="modal"><div class="box">
-  <h3 style="margin:0">הגדרות <span style="font-size:12px;color:#999;font-weight:400">שטנדר · גרסה 1.3.17</span></h3>
+  <h3 style="margin:0">הגדרות <span style="font-size:12px;color:#999;font-weight:400">שטנדר · גרסה 1.3.18</span></h3>
   <fieldset id="fontBox" style="border:1px solid var(--line);border-radius:10px;margin:10px 0 0;padding:6px 12px 10px">
     <legend style="font-weight:600;font-size:14px;padding:0 4px">🔤 גופן וגודל (נשמר מיד)</legend>
     <label>גופן הגמרא והפסוקים <select id="setTf"></select></label>
@@ -2057,24 +2058,41 @@ const YT_TAN={Genesis:{2:['F1eJhaqPdWU']}};
 const YT_TIMES={F1eJhaqPdWU:{T:[49.1,167.9,213,771,891.1,1506.5,1549.8,1854.5,1872.6,1906.6,1923.5,1946.7,1967.2,2007.4,2267.3,2272.5,2277.5,2319,2419.1,2435.8,2493.3,2600.5,2682.6,2735.9,2812.7],
   g:[[0,49.1],[61.3,167.9],[231,771],[783.2,891.1],[912.9,1506.5],[1519.6,1549.8],[1569.3,1854.5],[2023.9,2267.3],[2334.7,2419.1],[2453.5,2493.3],[2510.6,2600.5],[2616.8,2682.6],[2700.9,2735.9],[2750.7,2812.7],[2826.9,2859]]}};
 // lessons on the daf, timed beforehand from their subtitles, so no extension is needed (made by timing them with the extension)
-const YT_READY={
- 'xV5D5OtUw68':{f:['Chullin 126a',0],n:33,T:[0,7,19,25,120,183,230,238,308,320,455,506,536,604,679,701,719,765,791,841,877,950,978,989,1080,1103,1131,1148,1161,1269],g:[[1290,1589]]},
- '4pyRA8dBt5U':{f:['Chullin 126b',17],n:61,T:[7,56,96,119,160,239,268,283,361,387,446,466,492,517,538,562,612,637,690,714,736,789,828,830,836,1008,1080,1126,1154,1190,1250,1293,1330,1349,1425,1447,1513],g:[[1557,1771]]},
- '_FM-ZxTVt84':{f:['Chullin 127b',12],n:63,T:[1,8,10,40,93,134,162,174,195,206,318,332,375,398,426,453,473,510,580,645,683,703,738,792,877,960,1008,1029,1055,1147,1157,1194,1232,1289,1318,1343,1366,1378,1424,1442,1511,1543,1565,1614,1652,1682,1728,1765],g:[]},
- 'iJwDN56BI2g':{f:['Chullin 128b',19],n:57,T:[4,25,52,116,126,164,232,243,313,342,401,457,531,601,697,699,793,796,832,868,909,919,955,1031,1064,1108,1125,1153,1221,1245,1308,1326,1405,1452,1517,1541],g:[]},
- '1G0FUspm4Ho':{f:['Chullin 130a',0],n:31,T:[0,55,86,108,355,462,626,657,705,769,776,842,912,1000,1041,1105,1137,1194,1214,1251,1316,1366,1408,1432,1489,1597,1642,1708,1754,1792,1854],g:[]},
- 'qnwiW9q7PTA':{f:['Chullin 131a',0],n:39,T:[31,31,135,143,215,263,324,390,485,530,557,639,663,726,735,768,797,801,835,865,876,938,963,1008,1070,1074,1119,1177,1227,1322,1352,1405,1450,1489,1548,1610,1651],g:[]},
- 'TptWtUaT_sk':{f:['Chullin 131b',20],n:58,T:[7,63,89,125,179,218,252,275,334,394,433,462,560,579,614,686,741,804,852,903,939,995,1039,1066,1114,1155,1204,1233,1344,1384,1416,1485,1532,1562,1594,1624,1649],g:[[1733,1820]]},
- 'aOQyvUdlHag':{f:['Chullin 133a',0],n:38,T:[0,2,3,5,7,50,132,244,270,347,398,454,544,590,624,665,701,772,773,900,978,1058,1118,1250,1309,1344,1366,1428,1488,1512,1577,1637,1670,1717,1793,1848,1884,1922],g:[[1930,2046]]},
- 'eXhJfNgeCvo':{f:['Chullin 133b',19],n:65,T:[0,6,14,37,80,162,270,393,446,475,503,540,580,616,647,695,752,777,860,882,893,985,1060,1108,1147,1190,1228,1262,1327,1397,1416,1479,1521,1572,1606,1686,1725,1765,1833,1873,1889,1936,1960,1973,2030,2062],g:[]},
- 'KumAIgVHN4A':{f:['Chullin 135a',0],n:40,T:[0,31,80,139,172,211,255,343,369,398,428,512,527,591,635,660,711,754,835,918,940,1028,1037,1061,1107,1138,1167,1220,1406,1512,1549,1635,1673,1704,1750,1785,1833,1879,1910],g:[]},
- 'lhceHxgXPoY':{f:['Chullin 135b',13],n:66,T:[1,17,75,87,141,145,189,250,291,317,337,371,421,446,490,519,579,617,672,726,747,817,844,881,944,959,1027,1063,1106,1179,1243,1244,1247,1343,1389,1422,1502,1512,1516,1570,1595,1627,1649,1663,1697,1738,1776,1813,1876,1887,1933,1948,1982],g:[[2018,2108]]},
- '60R6FpDofV8':{f:['Chullin 137a',0],n:39,T:[0,3,6,48,71,116,131,174,205,259,298,366,390,418,513,561,643,679,720,783,826,895,924,939,1002,1035,1090,1128,1185,1203,1251,1308,1350,1417,1448,1520,1564,1615,1654],g:[[1713,1796]]},
- 'IE-d7c2URBo':{f:['Chullin 138a',0],n:30,T:[0,3,7,30,70,122,161,178,236,310,360,394,489,509,533,562,617,656,720,758,844,852,903,966,1023,1104,1128,1147],g:[]},
- 'xHWEWbbTlEg':{f:['Chullin 138b',9],n:53,T:[9,29,80,114,145,187,229,304,363,400,436,494,509,578,610,632,640,707,763,813,871,901,940,1048,1105,1133,1160,1182,1253,1320,1363,1394,1437,1518,1536,1582,1615,1682],g:[[1713,1899]]},
- 'vxezjBLR52Y':{f:['Chullin 139b',15],n:63,T:[7,51,85,130,156,200,214,245,284,374,457,506,531,604,642,662,747,816,888,959,988,1023,1055,1067,1094,1141,1155,1200,1233,1290,1321,1360,1423,1486,1572,1596,1638,1699,1741,1775,1784,1814,1848,1902,1918,1950,1981,2001],g:[[2120,2216],[2227,2372]]},
- 'HVGwyZssth0':{f:['Chullin 141a',0],n:42,T:[0,0,0,0,8,60,90,142,204,251,391,439,500,592,631,720,783,812,818,929,942,1020,1079,1089,1118,1150,1168,1229,1249,1329,1353,1401,1463,1513,1533,1552,1599,1699,1767,1800,1863],g:[]},
- 'aweqaqwXKJg':{f:['Chullin 142a',0],n:10,T:[0,7,89,136,182,215,242,301,357,441],g:[[479,607]]}};
+const YT_READY={ // w = the times, see ytUnpack: when every phrase of the text is read out
+ 'xV5D5OtUw68':{f:['Chullin 126a',2],n:33,g:[[1290,1589]],
+  w:'19|21,1.25,10.69|113,4.128,8.134|183,8.192|230|275|308,2.310|320,2.368,8.420,11.423,16.435,21.440,24.444|455,2.491,8.498|506,7.512|587,4.598|615,5.619,10.638,13.645,16.666|679,6.688,9.698|702,2.709,9.715|736,9.743|765,7.781|794,7.803,10.821|842,7.856,11.863|878,7.891,9.917,11.926|949,3.953,9.959|978,2.982|1006,4.1023,8.1056,14.1061,16.1067|1080,3.1093|1103,6.1113,9.1122|1130,6.1138|1143,1.1148,6.1159|1161,2.1168,8.1174,13.1211,16.1217,26.1222|1235,3.1241,6.1269,10.1276,13.1281'},
+ '4pyRA8dBt5U':{f:['Chullin 126b',17],n:61,g:[[1557,1771]],
+  w:'15,7.22,10.25,12.31,14.36,24.48|55,4.60,14.71,23.82|96,4.107,7.115|119,2.156|167,7.172|239,2.246,6.255,12.260,16.264|266,4.274,8.281,12.294|323,5.333,13.341,21.356|360,2.363,7.370|398|449|467,2.470,4.474|492,6.498,11.503|517,10.525,22.534|538,15.554|562,8.572|613,3.623,8.635,17.642|648,9.660,12.669,16.680|690,9.698,15.704|714,5.719,17.726|736,2.740,6.752,10.760|791,5.808,8.817|827,5.855,9.883|938,2.968,9.973|984,2.988,5.1013,16.1027|1041,4.1046|1080,2.1082,5.1090,11.1106,15.1112|1125,4.1133,7.1137,9.1146,11.1149|1154,3.1158,11.1165,14.1170,16.1175,19.1186|1197,16.1214,19.1226|1250,3.1256,9.1265,13.1284|1293,4.1303,7.1307,10.1315|1330,11.1337|1349,2.1359,6.1391,9.1397|1425,3.1434|1447,2.1451,4.1458,9.1468,11.1473,15.1480,19.1493|1513,2.1522'},
+ '_FM-ZxTVt84':{f:['Chullin 127b',15],n:63,g:[],
+  w:'40,2.60,10.68,14.79|93,2.103|116,2.124,8.129,11.134,13.145|162|174,7.183|189,1.195|207,11.238|257|333,2.349|391|413,5.419|435,9.443|453,2.460|473,2.476,8.491,10.495|511,3.517|580,12.617,14.629|644,10.656,14.670|682,4.696|710,6.718|738,7.753,11.758,17.774|802,3.828|885,2.905|968,7.991|1008,7.1014|1030,2.1040|1055,9.1094|1096|1157,11.1171,14.1178|1193|1232,5.1252,9.1259,12.1271|1288|1318,2.1332|1343,2.1349,9.1355,15.1360|1366,6.1372|1388,3.1393,15.1398,17.1401,30.1411|1424,2.1428,4.1431,6.1435|1442,2.1449,4.1458,8.1466,18.1472,22.1485,24.1488,27.1492,29.1498,32.1509|1511,10.1522,17.1529,22.1535|1544|1579,9.1585|1614,6.1621,15.1639,18.1642,23.1649|1652,10.1664,12.1670,22.1678|1682,6.1698,16.1705|1741,3.1744,12.1751,16.1755|1766,2.1780,7.1786'},
+ 'iJwDN56BI2g':{f:['Chullin 128b',19],n:57,g:[],
+  w:'4,2.8|24,2.33|66,4.69,6.72,9.77,17.83,24.104|116,4.121|127,6.133,13.140,19.162|175,7.187|233|247,10.259|317|355,6.362|401,6.411,12.438|458,4.461,9.475,12.487,17.494,23.510|531,8.565,14.572,20.584|601,5.609,9.633,16.662,21.669|697|718,5.727,12.757,15.762,21.775|794|796,2.802,6.816,12.821,16.828|844,4.850,8.854,11.859,14.867|868,10.876,12.879,16.886|892|919,6.926,11.934|955,6.962,10.968,19.991,21.994,25.1001|1040,5.1046,7.1053,10.1057|1063,10.1071,21.1080|1117|1134|1159,2.1172,5.1175,7.1204,9.1209|1221,7.1227,18.1236|1276,5.1284,10.1297,22.1307|1312,5.1321,9.1324,15.1328,19.1332|1340,4.1354,7.1357,13.1362,20.1368,23.1387|1405,9.1416,20.1432|1453,3.1467,5.1471,7.1478,10.1492,13.1496,15.1504,17.1510|1533,2.1536|1551|1674,3.1692'},
+ '1G0FUspm4Ho':{f:['Chullin 130a',0],n:31,g:[],
+  w:'23,8.46,10.50,13.53|56,2.62,9.72,11.79|86,2.96,9.106|133,6.151,15.160|162,9.391|478,4.481,10.490,14.499|504|689,8.697,10.700|705,2.709,5.714|769|829,4.834|878,4.965|972,2.993,6.998|1014,2.1029,4.1033|1084,12.1093,18.1100,20.1102|1105,2.1108,6.1124|1136,4.1140,8.1145,14.1154,17.1167,19.1183|1189|1213,4.1218,12.1229|1250,11.1257,13.1262,15.1287,19.1290|1313,5.1323,7.1328,10.1334,13.1365|1366,19.1388,32.1396,39.1401|1408,2.1412,7.1418,15.1427|1446,4.1453,10.1480|1489,3.1495,5.1514,8.1518,10.1530,13.1546,16.1549|1597,2.1603,4.1607,15.1620|1662,3.1668,7.1677,9.1680,11.1692,19.1697|1717|1753,10.1783|1792,2.1798,8.1803,12.1812,19.1818,27.1824|1843,7.1865,13.1872'},
+ 'qnwiW9q7PTA':{f:['Chullin 131a',1],n:39,g:[],
+  w:'36,7.44,9.53,11.80|115,2.135|160,2.166,12.175,21.193,23.203|228,7.236,9.246|264,2.271,6.276,8.285,11.306|333,8.349,10.364,21.378|391,2.393,5.453,9.458|500,8.515,12.523|540|557,7.570,14.586|638,6.649,9.657|662,5.669,10.686,15.698,29.711|726,7.731|735|767,14.776,16.779|798|801,2.805,14.820|834,4.838,11.843,15.850|866,6.870,8.874|903,6.909|939,10.944,12.947|964,6.969,21.994|1007,21.1028|1055,3.1070,6.1080|1082,4.1089,9.1093,21.1102|1118,13.1163|1185,6.1197,10.1226,13.1248,17.1252|1260,2.1265,8.1270,13.1280,20.1285,24.1320|1322,6.1332|1353,2.1358,8.1378,11.1390,14.1394|1400,1.1405,3.1408,6.1416,13.1427,18.1440|1450,6.1476,11.1483|1489,3.1493,6.1515,9.1530|1548,2.1551,5.1572,9.1577,11.1595,15.1599|1611,13.1631|1651,5.1659'},
+ 'TptWtUaT_sk':{f:['Chullin 131b',20],n:58,g:[],
+  w:'7,5.36,8.41|65,5.72|101|132,4.144|179,6.186,9.189,13.211|222,5.236,7.241,12.246|252,8.268,12.275|284,6.291|350,2.362,7.375,11.379,19.387|394,3.398,10.408|433,9.447,13.463|496,4.502,9.509,11.512,14.519,18.525,20.532,22.536,24.539,30.547,41.558|559,3.571|579,16.593,19.601|614,2.628,7.637|686,7.692,11.705,16.709,21.720,25.725|748,6.757,8.788,13.792,15.797|804,9.812,11.814|853|907,8.915,10.930,15.936|938,9.949,15.953,17.972,20.983,24.988|1017,9.1023,15.1030,19.1035|1039,3.1045,6.1054|1066,6.1077,16.1091|1114,2.1119,7.1128,14.1139|1155,9.1164,11.1166,13.1172,20.1179|1204,3.1216,9.1225,13.1232|1249,13.1269,22.1273,35.1286,38.1303,40.1306|1307,2.1313,14.1345,17.1360|1384,8.1391,20.1405,24.1411|1416,2.1430,7.1436,12.1444,15.1462,32.1476|1498,5.1511,10.1520|1532,3.1536,9.1546,17.1551,21.1557|1562|1594,31.1621|1624,13.1632,17.1644|1649,7.1654,10.1662,15.1668,19.1674,28.1688,32.1694'},
+ 'aOQyvUdlHag':{f:['Chullin 133a',4],n:38,g:[[1930,2046]],
+  w:'6,5.13,10.24,21.47|50,6.62,14.71,21.78,23.81,26.88,30.96,33.98,38.108,41.119,45.125|132,4.151,8.177,14.196,18.228|244,2.255|278,13.289,16.304,22.314|347,14.357,22.362,26.373,30.381,33.388|398,2.403,8.414,12.419|454,13.485,18.505,23.513,26.525,30.530|544,5.553,7.568|611,9.623|624,30.649|665,13.674|701,2.707,9.731,13.747,18.762|772|821,5.854,8.866,12.873,14.887|900,8.929,12.938,15.948,18.966|978,2.994,5.1040|1059,7.1085,10.1096,13.1099|1117,8.1131|1251,3.1259,8.1271,13.1279,16.1283,19.1305|1309,6.1313,9.1322,15.1326,18.1330,25.1334|1344,2.1351,17.1376|1386,4.1394,10.1400,13.1403,18.1420|1427,9.1444|1494,4.1498,6.1501,14.1507,16.1510|1513,9.1532,20.1545,24.1553,28.1559|1576,3.1593,9.1618|1643,5.1652,8.1660,11.1669|1670,2.1687,4.1693|1716,7.1730,9.1747,20.1760,23.1766,27.1774,30.1783,35.1786|1811,2.1819,7.1823,14.1833,20.1840|1848,2.1852,7.1867,13.1876|1884,8.1907,10.1916'},
+ 'eXhJfNgeCvo':{f:['Chullin 133b',20],n:65,g:[],
+  w:'6,3.10,6.12|24,5.29|63,5.75,7.99|127,5.131,7.135,9.139,11.143,15.147,17.151|161,6.195,11.208,14.229,18.240,21.248,23.253|269,5.275,15.282,18.286,27.335|363,7.401,13.409,15.430,18.433|460,5.466,7.469|475,15.494|503,5.509,18.526|539,5.545,15.577|580,3.591|618,4.627|649,9.670,12.675,19.682|703,9.713|752,2.759,7.775|793,3.814,12.856|879|882|893|1004,2.1025,5.1037|1061,3.1069|1110,10.1118,12.1128,18.1141|1147,4.1154,10.1162,13.1165|1201|1230,4.1239,9.1254|1262,7.1278,10.1282,15.1292|1327,3.1330,6.1361,9.1373|1398|1427,6.1463,12.1466|1479,6.1486,14.1493,16.1498,19.1508,23.1513|1527,2.1535,5.1568|1572,1.1574,6.1579|1606,11.1627,15.1643,20.1648,29.1664|1685,3.1701,9.1706|1717,2.1725,4.1746,7.1751,9.1755|1765,3.1773,10.1785,13.1791,18.1797,21.1803,27.1810,31.1823|1843,2.1848,4.1865|1873|1888,4.1900,9.1904,13.1911,20.1925|1936,10.1946|1960,2.1964|1968,1.1973,3.1986|2030,5.2050|2062'},
+ 'KumAIgVHN4A':{f:['Chullin 135a',0],n:40,g:[],
+  w:'16,12.27|30,12.40,14.46,20.70|80,3.86,8.95,14.100,17.114|139,5.144,11.155,14.168|177,8.183,11.186,14.196,20.201|212,4.217,6.243|255,4.263,8.276,13.282,16.288,19.298,25.315,32.323,36.333|343,5.349,7.362|369,3.374,7.377,18.396|414,5.423,8.427|437,9.453,13.457,18.463,21.472|496,3.506,6.517|526,4.554,15.571,18.585|591,15.603,18.611,21.616,23.623|624,2.641|661,5.684|711,3.721,9.740|754,2.761,7.767,14.791,18.796,23.801,29.808|873,2.882,5.907,8.911|919,6.925|951,4.959,10.963,13.970,17.975,19.1026|1007|1037,2.1039,4.1042|1076|1120|1138|1177,9.1201|1253,2.1276,11.1397,14.1404,19.1433,21.1440,25.1464|1477,4.1480,7.1484,9.1490,13.1507|1513,3.1534,6.1541|1559,4.1569,7.1574,9.1579,12.1606,18.1616|1635,2.1647,10.1660|1673|1704,6.1708,8.1712,15.1724,19.1732|1748,7.1754,9.1759|1785,2.1802,6.1811|1840,5.1849,10.1857,12.1860,16.1870|1886,11.1896|1908,5.1919'},
+ 'lhceHxgXPoY':{f:['Chullin 135b',14],n:66,g:[],
+  w:'46,12.51,17.68,21.70|75,2.78|94,7.100,15.122|140|145,2.149,7.153,9.159,17.175|189,4.200,10.205|250,3.265,8.269,11.276|290,5.307|317,11.335|347,6.358|370,10.387|422,6.436|445,6.457,10.460|501,8.512|519,4.545,7.547,9.558,11.570|579,7.592,15.598,17.602,24.611|617,3.620,5.630,9.637|678,8.698,10.703,15.706,20.715|726,4.731,7.734,14.739,22.745|747,7.766,12.775,15.781,20.798|817,7.831,10.835|839,2.845,4.867,11.872|884,9.893,12.897,14.901|944|959,6.999,10.1023|1031,6.1053|1069,9.1087,13.1091|1106,3.1111,8.1134,13.1146|1187,4.1196|1243|1267,7.1277|1285,3.1292,21.1303,36.1335|1342,10.1348,13.1352|1388,2.1400,8.1404,16.1412|1421,6.1449,12.1460,14.1470,19.1484|1502,3.1505|1512,7.1521,10.1526|1535,11.1554,15.1559,19.1567|1570,4.1574,7.1593|1596,8.1601,11.1605|1627,7.1638|1648|1666,2.1687|1705,4.1708,15.1715,19.1723,23.1729,31.1734|1743,6.1748,13.1754,20.1762,27.1768|1771,1.1777,5.1787,9.1803,13.1806,16.1809|1813,2.1823,8.1835,12.1856,18.1864|1874,5.1886|1887|1889|1948'},
+ '60R6FpDofV8':{f:['Chullin 137a',2],n:39,g:[],
+  w:'6,6.10,9.13,13.17,17.24,24.35,29.39|47,5.58,13.64|69,11.83,13.86,15.90|114,2.117,4.131|131,2.139,6.157|174,11.203|220,6.232,8.239,11.256|258,3.262,5.266,7.269,11.274,16.281,19.288|298,2.301,9.320,11.324,19.332|377,5.390|396,5.402,11.412|418,13.461,17.474|490,2.515|561,9.573,12.580,20.624|643,3.662,6.665,9.672|679,3.682,5.699,12.719|728,5.746,11.754,15.762|798,9.817|841,8.867,14.880,17.884,19.888|895,2.903|933|939,5.951,10.962,16.993,18.1000|1002,12.1016,16.1026|1035,17.1067,19.1076|1091,4.1096|1143,4.1147,17.1163,19.1173,25.1179|1181|1203,5.1240|1250,9.1266,11.1284|1307,3.1311,6.1321,10.1367|1378,4.1386,17.1404|1417,5.1423,13.1430,15.1437,19.1441,24.1445|1448,2.1451,6.1458,10.1471,16.1484,28.1497,39.1509,45.1515|1520,3.1524,11.1536,15.1547,19.1550|1576,10.1592,16.1600|1615,7.1646,9.1650|1654,4.1659,7.1665,9.1677,14.1682,17.1699'},
+ 'IE-d7c2URBo':{f:['Chullin 138a',2],n:30,g:[],
+  w:'15,6.18,10.24,13.28|30,4.33,6.37,11.41,13.47,15.54|84|130|159,2.165|179,4.188,7.195,11.205|235,3.240,8.244,11.305|328,3.341,8.360,11.365|370,6.381,11.387|406,9.431,12.449|488|509,5.522|533,7.547,10.553,12.556|573,9.589|617,7.624|656,2.666,7.676,9.684,13.692,20.704,22.708,25.712|720,5.726,8.731,19.737,24.741,26.744,28.752,33.756|766,6.779,8.783,13.793,16.813,25.828,27.834,32.838|844|868,12.878,16.882,26.889|902,8.918,15.926,21.937,36.954,38.960|966,5.994,10.999,15.1012,18.1017|1022,5.1028,16.1043,19.1047,23.1054|1076,5.1081,7.1109,11.1116|1128,2.1132|1168,3.1175,7.1183,9.1191,14.1203'},
+ 'xHWEWbbTlEg':{f:['Chullin 138b',9],n:53,g:[[1713,1899]],
+  w:'13,6.16,12.21|29,3.31,8.54,14.58,18.62,32.70|80,3.88,7.94,11.100|113,4.125,11.141|144,5.166,13.173,15.177|187,3.193,7.205,12.217|254,6.256,11.268,24.285|304,6.348|372,11.391|399,20.420,36.434|436,1.444,8.454,13.464,17.468,35.483,39.488|498,7.501|509,19.520,27.532|540,6.544|573,13.589|632,9.642|648,7.652,11.668,28.680|697,6.707,10.723,17.746,22.752|763,8.783,15.789|837,2.841,9.849,13.859,20.867|871,6.880,10.888,13.892,18.900|901,2.911,6.913|940,4.945,9.957,14.962,21.1005,24.1015,32.1024|1047,4.1054,6.1058,9.1065|1104,5.1110,19.1123,22.1128|1133,2.1141,5.1155|1160,10.1170,19.1181|1188,4.1199,8.1213,11.1227,14.1230,16.1233,18.1237,23.1248,26.1251|1254,6.1259,10.1264,17.1273,22.1277,28.1288,30.1297,33.1301,35.1304,44.1312|1318,12.1334,15.1339,18.1345|1365,6.1380|1394,6.1399,9.1408,11.1411,14.1420,17.1423|1439,5.1443,11.1458,16.1485,20.1493|1518,4.1530|1536,4.1540,7.1552,11.1559,14.1568|1582,3.1585,16.1597,20.1607,22.1612|1615,5.1622,9.1626,11.1633,16.1648,19.1651,22.1653,33.1662,38.1671,41.1677|1683,3.1686,8.1694,11.1712'},
+ 'vxezjBLR52Y':{f:['Chullin 139b',15],n:63,g:[[2227,2372]],
+  w:'7,4.13,16.20,24.41,27.45|51,2.61,6.71,19.83|85,2.91,10.97|117,2.131|156,2.163,5.165|202|214,4.233|246,2.252,6.256,8.276|288,6.308,9.324,12.330,17.349|373,3.381,8.427,15.438,18.442|457,2.465,5.471,13.473,15.497|511|544,3.552,6.564,11.568,17.584,26.590,28.598,30.602|604,2.607,8.628|642,9.651|692,10.721|747,2.755,9.797|816,3.820,9.831,13.837,22.868|888,5.892,9.901,11.908,17.918,24.932,26.935,29.938|959,7.967,17.979,25.986|988,3.994,9.1006|1023,2.1026,4.1032,14.1040,17.1043|1055,9.1063|1085|1104,6.1128,10.1136|1140|1155,2.1157,7.1179,21.1192|1199,3.1206,6.1225|1233,2.1252,10.1267,15.1278|1290,7.1307|1321,4.1325|1361,14.1373,19.1379,23.1385,25.1391|1431,3.1434,6.1438,11.1455,16.1461,18.1465,22.1471,25.1477,30.1484|1497,3.1501,9.1508,11.1515,16.1525,18.1529,23.1537,26.1545,31.1557|1572,3.1576,9.1584|1616|1638,4.1645,7.1652,17.1659,21.1669,27.1678,33.1683|1699,3.1703,7.1709,11.1712,13.1718,16.1729|1741,11.1755,15.1762|1774,4.1784|1796,5.1803,10.1808,15.1811|1825,5.1833,10.1840,17.1845|1847,3.1852,10.1865,19.1874|1901|1918,2.1922,8.1932,14.1936|1950,2.1964,5.1969|1985,9.1992,12.1997|2012,4.2017,9.2030,20.2042,22.2047'},
+ 'HVGwyZssth0':{f:['Chullin 141a',4],n:42,g:[],
+  w:'15,7.24,14.31,21.36,27.41,30.44,37.49|60,6.82,10.87|94,8.111,12.121,14.130,17.139|142,11.151,15.161,19.164,21.168,23.177,28.190|204,2.209,5.218,10.236,14.243|346,3.352|391,3.396,6.410,9.414|456,4.470,7.489|530,6.535,13.569,16.572|591,6.609,19.619|644,4.649,10.658,17.672,22.676,24.679,28.694,35.704|720,11.737,16.754|799,9.810|812,2.816,10.836,13.841|872,2.875,10.881,12.884,18.890,20.893,23.918,28.926|929,7.936|941,7.965,12.1003|1020,2.1026,7.1031,9.1048,12.1070|1073,2.1079,5.1084|1089,4.1103|1118,7.1128,12.1132,15.1142|1150,5.1156,7.1160,10.1167|1168,9.1177,23.1188,26.1193,31.1199|1228,4.1237|1249,3.1257,10.1268,12.1276,15.1281,19.1289,25.1298,29.1316,32.1320|1337,4.1346|1361,4.1365,7.1380|1401,3.1404,6.1414,17.1423,24.1442,33.1446,36.1450|1462,5.1471,8.1501|1514,6.1523,8.1529|1533,16.1544,18.1548|1558,10.1579,13.1583,18.1588,20.1596|1604,6.1638,9.1660,16.1671|1698,22.1719,26.1733|1770,7.1777,9.1784,12.1790,15.1797|1830,6.1850,8.1857,13.1861|1864,8.1874,11.1882|1923,6.1935'},
+ 'aweqaqwXKJg':{f:['Chullin 142a',1],n:10,g:[],
+  w:'7,11.31,16.39,19.44|97,19.107,23.113,29.119,32.124|136,9.142,17.150,29.158|183,4.189,8.198,12.205|214,6.219,12.224|242,2.245,5.249,9.253,18.269,24.278,31.288|301,14.315,18.328|357,3.365,6.368,8.372,10.376,12.380,14.385,16.391,22.404,32.421,38.430,41.434|441'}};
 const ytTan=(book,n)=>((YT_TAN[book]||{})[n]||[])[0]||null;
 const ytAll=()=>LS.get('yt',{});
 const ytExt=()=>+(document.documentElement.dataset.gcExt||0)>=2;
@@ -2088,7 +2106,7 @@ function ytLoadApi(){
 let ytOld=0;
 function ytSay(t,keep){const m=$('#ytMsg'); m.textContent=t||''; m.style.display=t?'':'none'; m.classList.remove('old'); clearTimeout(ytOld); if(t&&!keep) ytOld=setTimeout(()=>m.classList.add('old'),9000)}
 function ytShow(on){document.documentElement.classList.toggle('ytopen',on); $('#ytBtn').classList.toggle('on',on); dispatchEvent(new Event('resize'))}
-function ytClose(){clearInterval(ytTick); if(ytP){try{ytP.destroy()}catch{} ytP=null} yt=null; ytPinT=null; ytPins(); $('#ytFrame').innerHTML=''; $('#ytFrame').style.display='none'; ytShow(false)}
+function ytClose(){ytNow(); clearInterval(ytTick); if(ytP){try{ytP.destroy()}catch{} ytP=null} yt=null; ytPinT=null; ytPins(); $('#ytFrame').innerHTML=''; $('#ytFrame').style.display='none'; ytShow(false)}
 function ytPause(){if(ytP&&ytP.pauseVideo) ytP.pauseVideo()}
 const ytPlaying=()=>!!(ytP&&ytP.getPlayerState&&ytP.getPlayerState()===1);
 // which places a video is about, from its title: "דף יומי מסכת תענית דף י", "בראשית פרק ג"
@@ -2103,7 +2121,7 @@ function ytGuess(t){
   return null}
 const ytHeRef=refs=>{const b=bookOf(refs[0]); return b.kind==='talmud'?`${TRACTATES[b.idx][1]} דף ${gem(b.n)}`:b.kind==='tanakh'?`${TANAKH[b.idx][1]} ${gem(b.n)}`:refs[0]};
 async function ytOpen(id,o){ // o: refs, title, play
-  o=o||{}; ytShow(true); rdStop(); asSet(false); $('#ytPick').style.display='none'; ytSay('טוען את השיעור...'); ytPinT=null;
+  o=o||{}; ytNow(); ytShow(true); rdStop(); asSet(false); $('#ytPick').style.display='none'; ytSay('טוען את השיעור...'); ytPinT=null;
   const me=yt={id,refs:null,title:o.title||'',on:o.on!==false,k:-1,S:[],T:[]}; ytPaint();
   if(!location.protocol.startsWith('http')){ytSay(''); $('#ytFrame').style.display='none'; ytFail('הנגן עובד רק כשהדף פתוח מהאתר (Netlify), לא מקובץ במחשב.'); return}
   try{
@@ -2132,12 +2150,12 @@ async function ytPrepare(me){ // the text of the lesson, and the time of every s
   const s=ytAll()[me.id]||{}, all=me.S; me.m=(s.m||[]).slice(); me.auto=s.a&&!s.q&&s.a.length===me.S.length?s.a:null;
   const ready=YT_TIMES[me.id]; if(ready&&ready.T.length===me.S.length){me.auto=ready.T; me.g0=ready.g; ytTimes(); ytSay(''); return}
   const far=async()=>{for(const m of me.m.slice()) if(yt===me) await ytReach(me,m[0],m[1])}, near=()=>{me.m=me.m.filter(m=>{const k=me.S.findIndex(x=>x.ref===m[0]&&x.i===m[1]); return k<0||Math.abs(me.auto[k]-m[2])<45})};
-  const made=YT_READY[me.id]; if(made){ // f = its first segment, n = how many segments the whole text had when it was timed
+  let made=YT_READY[me.id]; if(made&&made.w) made=Object.assign({},made,ytUnpack(made.w)); if(made){ // f = its first segment, n = how many segments the whole text had when it was timed
     const b=pages[0].prev&&!me.refs.includes(made.f[0])?await ytPage(made.f[0]):null, Q=b?row([b,...pages]):all, at=Q.findIndex(x=>x.ref===made.f[0]&&x.i===made.f[1]); if(yt!==me) return;
-    if(at>=0&&Q.length===made.n){me.S=Q.slice(at,at+made.T.length); me.auto=made.T; me.g0=made.g; if((s.v||0)<3){near(); ytSaveMark({m:me.m,v:3})} me.k=-1; ytTimes(); ytSay(''); await far(); return}}
+    if(at>=0&&Q.length===made.n){me.S=Q.slice(at,at+made.T.length); me.auto=made.T; me.g0=made.g; ytWordsOf(me,made.W); if((s.v||0)<4){me.m=[]; ytSaveMark({m:me.m,v:4})} me.k=-1; ytTimes(); ytSay(''); await far(); return}}
   const old=s.q&&s.a&&s.a.length===s.q.length&&(()=>{ // timed before: q = its segments [ref,i,len], g = the stretches without text
-    me.S=s.q.map(([ref,i,len])=>({ref,i,len})); me.auto=s.a; me.g0=s.g||[]; ytTimes(); ytSay('')});
-  if(old){old(); await far(); if(s.v>=3||!ytExt()) return}       // v: timed by an earlier version of ytAlign, so it is timed once more
+    me.S=s.q.map(([ref,i,len])=>({ref,i,len})); me.auto=s.a; me.g0=s.g||[]; if(s.w) ytWordsOf(me,ytUnpack(s.w).W); ytTimes(); ytSay('')});
+  if(old){old(); await far(); if(s.v>=4||!ytExt()) return}       // v: timed by an earlier version of ytAlign, so it is timed once more
   ytTimes(); await far(); if(yt!==me) return; if(me.auto&&!ytExt()){ytSay(''); return}
   if(!ytExt()){ytSay(me.m.length?'':'סנכרון משוער לפי אורך הטקסט. לדיוק: 📍 ואז לחיצה על הקטע שנאמר עכשיו.'); return}
   ytSay('⏳ קורא את הכתוביות, כדי לסנכרן במדויק...');
@@ -2147,14 +2165,14 @@ async function ytPrepare(me){ // the text of the lesson, and the time of every s
     const before=pages[0].prev&&bookOf(pages[0].prev).kind==='talmud'?await ytPage(pages[0].prev):null, head=before?row([before]):[], Q=[...head,...all];
     const refs=[...new Set(Q.map(x=>x.ref))], ex={};
     await Promise.all(refs.map(async r=>{if(bookOf(r).kind!=='talmud') return; const l=await fetchLinks(r); (Array.isArray(l)?l:[]).filter(x=>/Steinsaltz/.test(x.index_title||'')).forEach(x=>(x.anchorRefExpanded||[x.anchorRef]).forEach(a=>{ex[a]=(ex[a]||'')+' '+[x.he||''].flat(Infinity).join(' ')}))}));
-    const segs=Q.map(x=>({t:stripHtml(x.h),x:stripHtml(ex[`${x.ref}:${x.i+1}`]||''),len:x.len})); me.dur=Math.max(me.dur,lines.length?lines.at(-1)[0]+7:0); let A=ytAlign(lines,segs,me.dur,head.length); if(yt!==me) return;
-    if(A&&bookOf(me.refs[0]).kind==='tanakh') A=ytQuotes(lines,segs,A,me.dur);
+    const segs=Q.map(x=>({t:stripHtml(x.h),x:stripHtml(ex[`${x.ref}:${x.i+1}`]||''),len:x.len})); me.dur=Math.max(me.dur,lines.length?lines.at(-1)[0]+7:0); const tan=bookOf(me.refs[0]).kind==='tanakh'; let A=(!tan&&ytWords(lines,segs,me.dur,head.length))||ytAlign(lines,segs,me.dur,head.length); if(yt!==me) return;
+    if(A&&tan) A=ytQuotes(lines,segs,A,me.dur);
     if(!A&&me.auto){ytSay(''); return}
     if(!A){ytSay('הכתוביות לא תואמות לדף הזה, ולכן הסנכרון משוער. אפשר לדייק עם 📍.'); return}
-    let lo=Math.min(A.a,head.length); for(let k=lo;k<head.length;k++) if(A.T[k+1]-A.T[k]<2) lo=k+1;      // of the daf before, only what is really taught
-    const hi=Math.max(A.z+1,lo+1); me.S=Q.slice(lo,hi); me.auto=A.T.slice(lo,hi); me.g0=A.g; me.k=-1;
-    if(old) near();      // marks from the time when an advertisement could spoil them
-    ytSaveMark({a:me.auto,g:A.g,q:me.S.map(x=>[x.ref,x.i,x.len]),m:me.m,v:3}); ytTimes(); await far(); ytSay('✓ מסונכרן לפי הכתוביות'); setTimeout(()=>{if(yt===me&&$('#ytMsg').textContent[0]==='✓') ytSay('')},4000);
+    let lo=A.W?A.a:Math.min(A.a,head.length); if(!A.W) for(let k=lo;k<head.length;k++) if(A.T[k+1]-A.T[k]<2) lo=k+1;      // of the daf before, only what is really taught
+    const hi=Math.max(A.z+1,lo+1); me.S=Q.slice(lo,hi); me.auto=A.T.slice(lo,hi); me.g0=A.g; me.k=-1; const W=A.W&&A.W.slice(lo,hi); ytWordsOf(me,W);
+    if(W&&(s.v||0)<4) me.m=[]; else if(old) near();      // marks that were made against worse times
+    ytSaveMark({a:me.auto,g:A.g,q:me.S.map(x=>[x.ref,x.i,x.len]),m:me.m,w:W?ytPack(me.auto,W):undefined,v:4}); ytTimes(); await far(); ytSay('✓ מסונכרן לפי הכתוביות'); setTimeout(()=>{if(yt===me&&$('#ytMsg').textContent[0]==='✓') ytSay('')},4000);
   }catch(e){if(yt===me&&old) ytSay(''); else if(yt===me) ytSay(`לא הצלחתי לקרוא את הכתוביות (${e.message}). הסנכרון משוער, ואפשר לדייק עם 📍.`)}
 }
 function ytTimes(){ // the basic times, bent through the marks that were made by hand
@@ -2162,10 +2180,23 @@ function ytTimes(){ // the basic times, bent through the marks that were made by
   const last=Math.max(0,...(base||[]),...(yt.m||[]).map(m=>m[2])), d=Math.max(yt.dur||1200,last+20);   // never shorter than what is known: an advertisement may have given its own length
   if(!base){const a=Math.min(8,d*.02), all=S.reduce((n,x)=>n+x.len,0); let n=0; base=S.map(x=>{const t=a+(d-a-6)*n/all; n+=x.len; return t})}
   const pts=[]; (yt.m||[]).map(([r,i,t])=>[S.findIndex(x=>x.ref===r&&x.i===i),t]).filter(p=>p[0]>=0).sort((a,b)=>a[0]-b[0]).forEach(p=>{if(!pts.length||p[1]>pts.at(-1)[1]) pts.push(p)});
+  yt.off=[];
+  if(yt.auto){ // the times are known, so a mark says only: at t we are in segment k. What is before it has begun by then, and what comes after it gets time to be learnt; further on nothing changes
+    const all=S.reduce((n,x)=>n+x.len,0), rate=(base.at(-1)-base[0])/Math.max(1,all), T=base.slice();
+    for(const [k,t] of pts){for(let j=0;j<=k;j++) T[j]=Math.min(T[j],t); let need=t; for(let j=k+1;j<T.length;j++){need+=S[j-1].len*rate*.6; if(T[j]>=need) break; T[j]=need}}
+    yt.T=T; yt.off=T.map((t,k)=>Math.abs(t-base[k])>5); yt.g=yt.g0||[]; return}
   const P=[[0,0],...pts.map(([k,t])=>[base[k],t]),[d,d]];
   const bend=b=>{let j=1; while(j<P.length-1&&b>=P[j][0]) j++; const [x0,y0]=P[j-1],[x1,y1]=P[j]; return x1>x0?y0+(b-x0)*(y1-y0)/(x1-x0):y1};
-  yt.T=base.map(bend); yt.g=yt.auto?(yt.g0||[]).map(x=>x.map(bend)):[];
+  yt.T=base.map(bend); yt.g=[];
 }
+// the words that are being read out now are marked in the text (drawn over it, the text itself is not touched)
+function ytNow(el,ph,q){
+  if(!window.Highlight||!CSS.highlights) return null; if(!el||!ph){if(yt) yt.now=null; CSS.highlights.delete('ytnow'); return null}
+  const n=yt&&yt.now; if(n&&n.el===el&&n.q===q&&n.ph===ph&&!n.r.collapsed&&n.r.startContainer.isConnected) return n.r;
+  const box=el.querySelector('.seg-text'), w=document.createTreeWalker(box,NodeFilter.SHOW_TEXT), N=[]; let s='',x; while(x=w.nextNode()){N.push([s.length,x]); s+=x.nodeValue}
+  const M=[...s.matchAll(YT_WORD)], a=M[ph[q][0]], b=M[(ph[q+1]?ph[q+1][0]:M.length)-1]||M.at(-1); if(!a||!b) return ytNow();
+  const put=(p,end)=>{let j=N.length-1; while(j>0&&(end?N[j][0]>=p:N[j][0]>p)) j--; return [N[j][1],Math.min(p-N[j][0],N[j][1].nodeValue.length)]};
+  const r=document.createRange(); r.setStart(...put(a.index)); r.setEnd(...put(Math.max(b.index+b[0].length,a.index+a[0].length),true)); CSS.highlights.set('ytnow',new Highlight(r)); yt.now={el,ph,q,r}; return r}
 let ytHand=0; // when the reader last moved the text himself
 for(const n of ['wheel','touchmove','pointerdown','keydown']) $('#textPane').addEventListener(n,()=>{ytHand=Date.now()},{passive:true});
 function ytFollow(){ // twice a second: is the text where the lesson is? (checked every time, so a step that was missed is made up for)
@@ -2174,7 +2205,7 @@ function ytFollow(){ // twice a second: is the text where the lesson is? (checke
   const D=ytP&&ytP.getDuration?ytP.getDuration():0;
   if(D&&yt.S.length&&Math.abs(D-(yt.dur||0))>2){if(yt.dNew!==D){yt.dNew=D; yt.dN=0} else if(++yt.dN>=4&&(D>(yt.dur||0)||!yt.auto)){yt.dur=D; ytTimes()}} else yt.dNew=0;
   if(ytPinT!==null){say('📍 בחר קטע'); return}
-  if(!yt.on){say('🔗 לא מסונכרן'); return}
+  if(!yt.on){ytNow(); say('🔗 לא מסונכרן'); return}
   if(ytAd()){say('📢 פרסומת · הטקסט ממתין'); return}
   const st=ytP&&ytP.getPlayerState?ytP.getPlayerState():null;
   if(!yt.T.length){say('🔗 מכין סנכרון…'); return}
@@ -2192,8 +2223,11 @@ function ytFollow(){ // twice a second: is the text where the lesson is? (checke
     const fresh=yt.k!==k||selSeg!==x.i; yt.k=k; if(selSeg!==x.i) selectSeg(x.i);
     const el=document.querySelector(`.seg[data-i="${x.i}"]`), pane=$('#textPane'); if(!el||!pane.clientHeight) return;
     const p=pane.getBoundingClientRect(), r=el.getBoundingClientRect(), H=p.height;
+    const ph=!gap&&!(yt.off||[])[k]&&(yt.W||{})[x.ref+':'+x.i]||null; let q=0; if(ph) while(q+1<ph.length&&ph[q+1][1]<=t+.3) q++; const now=ytNow(el,ph,q);
     const lost=(r.bottom<p.top+20||r.top>p.bottom-20)&&Date.now()-ytHand>10000;                  // out of sight, and nobody is scrolling: bring it back
     if(fresh||lost){keyHold=true; pane.scrollTop+=r.top-p.top-H*.15}                                  // a new segment comes up to the top part of the pane
+    else if(now){ // the words that are read out stay in sight; a reader who scrolled is left alone for a moment
+      const n=now.getBoundingClientRect(); if(n.height&&(n.top<p.top+4||Math.min(n.bottom,n.top+H*.5)>p.bottom-H*.08)&&Date.now()-ytHand>6000){keyHold=true; pane.scrollTo({top:pane.scrollTop+n.top-p.top-H*.2,behavior:'smooth'})}}
     else if(r.height>H*.75&&!gap){ // a segment longer than the pane moves on slowly with the lesson; a reader who scrolled is left alone
       const at=(t-yt.T[k]-off(yt.T[k],t))/Math.max(1,end-yt.T[k]-off(yt.T[k],end)), want=H*.15-Math.max(0,r.height-H*.75)*at, d=r.top-p.top-want;
       if(Math.abs(d)>1&&Math.abs(d)<40){keyHold=true; pane.scrollTop+=d}}
@@ -2283,7 +2317,7 @@ $('#ytPin').onclick=()=>{
   if(ytAd()){toast('עכשיו פרסומת. נעץ אחרי שהשיעור מתחיל',3500); return}
   ytPinT=ytP.getCurrentTime(); ytPaint(); ytSay(`📍 ${ytClock(ytPinT)} · לחץ על הקטע שהרב אמר עכשיו. הטקסט מחכה לך`,true)};
 $('#ytReset').onclick=async()=>{ // the marks and the saved times of this lesson are thrown away, and it is timed again from the start
-  const me=yt; if(!me||!ytP||!me.refs) return; const a=ytAll(); if(a[me.id]){for(const k of ['m','a','g','q','v']) delete a[me.id][k]; LS.set('yt',a)}
+  const me=yt; if(!me||!ytP||!me.refs) return; const a=ytAll(); if(a[me.id]){for(const k of ['m','a','g','q','v','w']) delete a[me.id][k]; LS.set('yt',a)}
   ytPinT=null; Object.assign(me,{m:[],auto:null,g0:[],g:[],S:[],T:[],k:-1,wait:0,on:true}); ytPaint(); ytSay('↺ מסנכרן מחדש...');
   try{await ytPrepare(me); if(yt===me&&!$('#ytMsg').textContent) ytSay('✓ הסנכרון אופס')}catch(e){if(yt===me) ytFail(e.message)}};
 $('#ytMore').onclick=()=>{const p=$('#ytPick'); if(p.style.display==='none') ytPick(); else p.style.display='none'};
@@ -2386,6 +2420,49 @@ function ytAlign(lines,segs,dur,lead,pull){ lead=lead||0;
   for(let k=1;k<n;k++) if(T[k]<T[k-1]) T[k]=T[k-1];
   const R=t=>Math.round(t*10)/10;
   return {T:T.map(R),g:g.filter(x=>x[1]-x[0]>=20).map(x=>[R(x[0]),R(x[1])]),a:a0,z:z0}}
+
+// Many of these lessons read out every word of the Gemara, with explanations in between. So the words of the text are looked for in the subtitles, in their order:
+// the way that finds the most words, in runs of at least two or so, is chosen. Gives what ytAlign gives, and W: for every segment its phrases [[first word, second], ...].
+// null when too little of the text is read out (then ytAlign does the work)
+const YT_WORD=/[א-ת][א-ת\u0591-\u05BD\u05BF-\u05C7״"'׳]*/g;
+function ytWords(lines,segs,dur,lead){ lead=lead||0;
+  let stop=0; lines.forEach(([t,x],i)=>{if(stop||t<(dur||0)*.5) return; if(/ל(מעוניי|עניי)נים בהרחבה/.test(x)) stop=t; else if(/עד ל?כאן ה?דף(?!.{0,12}עמוד א)/.test(x)) stop=i+1<lines.length?lines[i+1][0]:t});
+  const FIN={ך:'כ',ם:'מ',ן:'נ',ף:'פ',ץ:'צ'}, tok=s=>(s.match(YT_WORD)||[]).map(w=>{w=noNikud(w).replace(/[״"'׳]/g,'').replace(/י[םן]$/,'ם').replace(/[ךםןףץ]/g,c=>FIN[c]); const s=w.replace(/[וי]/g,''); return s||w});
+  const end=stop||dur, A=[], B=[]; segs.forEach((s,k)=>tok(s.t).forEach((w,i)=>A.push({w,k,i})));
+  lines.forEach(([t,x],i)=>{if(stop&&t>=stop) return; const w=tok(x), e=i+1<lines.length?lines[i+1][0]:t+7, all=w.reduce((n,v)=>n+v.length+1,0); let c=0; w.forEach(v=>{B.push({w:v,t:t+(e-t)*c/all}); c+=v.length+1})});
+  const n=A.length, m=B.length; if(n<20||m<50||n*m>4e7) return null;
+  const df={}; A.forEach(a=>df[a.w]=(df[a.w]||0)+1); B.forEach(b=>df[b.w]=(df[b.w]||0)+.4); const val=A.map(a=>(a.w.length<2?.5:1)*(1.15-Math.min(.75,.16*Math.log2(df[a.w]))));
+  const like={}, near=(a,b)=>{if(a===b) return 1; if(a.length<3||b.length<3||Math.abs(a.length-b.length)>1) return 0; const k=a+' '+b; if(k in like) return like[k];      // one letter more, less or other
+    let i=0,j=0; const l=Math.max(a.length,b.length), s=Math.min(a.length,b.length); while(i<s&&a[i]===b[i]) i++; while(j<s-i&&a[a.length-1-j]===b[b.length-1-j]) j++; return like[k]=l-i-j<=1&&(l>3||a.length!==b.length)?.65:0};
+  // H: the best up to here; R: the best that ends with this very pair. from: 0 = a new run, 1 = straight on, 2/3 = one word was passed over in the lesson / in the text
+  const w1=m+1, OPEN=1.3, from=new Uint8Array((n+1)*w1), up=new Uint8Array((n+1)*w1); let H0=new Float32Array(w1), R0=new Float32Array(w1).fill(-1e9), R00=R0.slice();
+  for(let i=1;i<=n;i++){const H=new Float32Array(w1), R=new Float32Array(w1).fill(-1e9), a=A[i-1].w, v=val[i-1];
+    for(let j=1;j<=m;j++){const q=near(a,B[j-1].w); let h=H0[j], u=1; if(H[j-1]>=h){h=H[j-1];u=2}
+      if(q){let r=H0[j-1]-OPEN,f=0; if(R0[j-1]+.35>r){r=R0[j-1]+.35;f=1} if(j>1&&R0[j-2]-.05>r){r=R0[j-2]-.05;f=2} if(R00[j-1]-.05>r){r=R00[j-1]-.05;f=3}
+        r+=v*q; R[j]=r; from[i*w1+j]=f; if(r>h){h=r;u=3}}
+      H[j]=h; up[i*w1+j]=u}
+    R00=R0; R0=R; H0=H}
+  const hit=[]; let i=n,j=m,on=false; while(i>0&&j>0){const c=i*w1+j; if(!on){const u=up[c]; if(u===1){i--;continue} if(u===2){j--;continue}}
+    hit.push([i-1,j-1]); const f=from[c]; on=f>0; i-=f===3?2:1; j-=f===2?2:1}
+  hit.reverse();
+  const N=segs.map(()=>0), G=segs.map(()=>0), P=segs.map(()=>[]); A.forEach((a,x)=>N[a.k]+=val[x]); hit.forEach(([x,y])=>{G[A[x].k]+=val[x]; P[A[x].k].push([A[x].i,y])});
+  const said=N.map((x,k)=>G[k]>=x*.4), K=said.map((x,k)=>x?k:-1).filter(k=>k>=0); if(K.length<4) return null;
+  // the first and the last segment that are really taught: one that stands alone, far from the others, is only mentioned
+  let a0=0; while(a0<K.length-2&&K[a0+1]-K[a0]>3) a0++; let z0=K.length-1; while(z0>a0+1&&K[z0]-K[z0-1]>3) z0--; const a=K[a0], z=K[z0];
+  let g=0,all=0; for(let k=a;k<=z;k++){g+=G[k];all+=N[k]} const cov=g/all; if(cov<.5) return null;
+  const T=Array(segs.length).fill(null), W=segs.map(()=>null); let last=0;
+  for(let k=a;k<=z;k++){if(!said[k]) continue; const h=P[k], ph=[];
+    h.forEach(([x,y],q)=>{const p=q&&h[q-1]; if(!q||y-p[1]>4||x-p[0]>4) ph.push([q&&x-p[0]<=4?p[0]+1:x,B[y].t])});
+    T[k]=Math.max(last,ph[0][1]-Math.min(5,h[0][0]*.4)); if(ph[0][0]<=5) ph[0]=[0,T[k]]; else ph.unshift([0,T[k]]);
+    W[k]=ph.filter((p,q)=>!q||p[1]-ph[q-1][1]>=1.5); last=B[h.at(-1)[1]].t}
+  for(let k=0;k<a;k++) T[k]=k>=lead?T[a]*(k-lead)/Math.max(1,a-lead):0;
+  for(let k=1;k<segs.length;k++) if(T[k]===null){let e=k; while(e<segs.length&&T[e]===null) e++; const s=T[k-1], y=e<segs.length?T[e]:Math.max(s,end); let sum=0,c=0; for(let q=k-1;q<e;q++) sum+=segs[q].len||1; for(let q=k;q<e;q++){c+=segs[q-1].len||1; T[q]=s+(y-s)*c/sum}}
+  const r=t=>Math.round(t*10)/10; for(let k=1;k<T.length;k++) if(T[k]<T[k-1]) T[k]=T[k-1];
+  return {T:T.map(r),W:W.map(p=>p&&p.map(x=>[x[0],r(x[1])])),g:stop&&dur-stop>20?[[r(stop),r(dur)]]:[],a,z,cov}}
+// times as one line of text and back: segments are parted by |, in each: when it starts, and then first-word.second of every further phrase
+const ytPack=(T,W)=>T.map((t,k)=>[Math.round(t),...((W||[])[k]||[]).slice(1).map(p=>p[0]+'.'+Math.round(p[1]))].join()).join('|');
+function ytUnpack(s){const T=[],W=[]; s.split('|').forEach(x=>{const [t,...p]=x.split(','); T.push(+t); W.push([[0,+t],...p.map(y=>y.split('.').map(Number))])}); return {T,W}}
+function ytWordsOf(me,W){me.W={}; me.S.forEach((x,k)=>{if(W&&W[k]) me.W[x.ref+':'+x.i]=W[k]})}
 
 // Tanakh lessons talk far beyond the text, so a verse begins only where its opening words are really read out, and until then the text waits at the verse before.
 // lines [[sec,text]], segs [{t}], A = what ytAlign gave. Changes A.T, and A.g becomes the long stretches between the reading of one verse and the next
